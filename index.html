@@ -230,6 +230,11 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding
 .vopt.mine{border-color:var(--acc)}
 .vopt.mine span::after{content:"  ✓ your vote";color:var(--acc);font-size:12px;font-weight:800}
 .vtot{color:var(--mute);font-size:14px;margin:14px 0 0}
+.vtimer{display:inline-grid;margin-top:16px;padding:10px 18px;border-radius:14px;background:var(--card);border:1.5px solid var(--line)}
+.vtimer small{color:var(--mute);font-size:11px;text-transform:uppercase;letter-spacing:1px}
+.vtimer strong{font:400 34px/1.1 Anton,sans-serif;color:var(--acc)}
+.vopt.win{border-color:#3ddc84}
+.vopt.win span::before{content:"WINNER  ";color:#3ddc84;font-size:12px;font-weight:800}
 .vempty{max-width:640px;padding:30px 20px;border:2px dashed var(--line);border-radius:16px;text-align:center;color:var(--mute)}
 .vempty b{display:block;font:400 26px/1.1 Anton,sans-serif;color:var(--ink);margin-bottom:6px}
 </style>
@@ -239,6 +244,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding
     <p class="q" id="vQ">Tap a player to vote. Results show as a percentage.</p>
     <div id="vList"></div>
     <p class="vtot" id="vTot"></p>
+    <div class="vtimer" id="vTimer" hidden><small id="vTLabel">Vote closes in</small><strong id="vT">2:00:00</strong></div>
   </div>
 </section>
 
@@ -365,22 +371,31 @@ addEventListener("hashchange",()=>{show();scrollTo(0,0)});show();}
 // ===== Vote =====
 {
   // EDIT HERE: poll id (change it for every new vote) and up to 5 options
-  const POLL={id:"poll-1",options:[]};
+  const POLL={id:"poll-1",options:[],ends:""}; // ends: ISO time, e.g. "2026-12-23T20:00:00-05:00" (2 hrs after it opens)
   const el=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
   let votes={};const key="isoVote:"+POLL.id;let mine=null;try{const m=localStorage.getItem(key);mine=m===null?null:+m}catch(e){}
   function render(){
     const opts=POLL.options.slice(0,5);
     if(!opts.length){el("vList").innerHTML='<div class="vempty"><b>NO VOTE RIGHT NOW</b>The next vote opens soon. Check back.</div>';el("vTot").textContent="";return}
     const tot=opts.reduce((a,_,i)=>a+(votes[i]||0),0);
+    const closed=!!POLL.ends&&Date.now()>=new Date(POLL.ends).getTime();
+    const best=closed&&tot?opts.reduce((b,_,i)=>(votes[i]||0)>(votes[b]||0)?i:b,0):-1;
     el("vList").innerHTML=opts.map((o,i)=>{const pct=tot?Math.round((votes[i]||0)/tot*100):0;
-      return `<button class="vopt${mine===i?" mine":""}" data-i="${i}" ${mine!==null?"disabled":""}><i style="width:${pct}%"></i><span>${esc(o)}</span><b>${pct}%</b></button>`}).join("");
-    el("vTot").textContent=tot+(tot===1?" vote":" votes")+(mine!==null?" · thanks for voting":" · one vote per person");
+      return `<button class="vopt${mine===i?" mine":""}${best===i?" win":""}" data-i="${i}" ${mine!==null||closed?"disabled":""}><i style="width:${pct}%"></i><span>${esc(o)}</span><b>${pct}%</b></button>`}).join("");
+    el("vTot").textContent=tot+(tot===1?" vote":" votes")+(closed?" · voting closed":mine!==null?" · thanks for voting":" · one vote per person");
   }
-  el("vList").addEventListener("click",e=>{const b=e.target.closest(".vopt");if(!b||mine!==null)return;const i=+b.dataset.i;
+  el("vList").addEventListener("click",e=>{const b=e.target.closest(".vopt");if(!b||mine!==null||(POLL.ends&&Date.now()>=new Date(POLL.ends).getTime()))return;const i=+b.dataset.i;
     mine=i;try{localStorage.setItem(key,String(i))}catch(e){}votes[i]=(votes[i]||0)+1;send(i);render()});
   const load=async()=>{try{const r=await fetch("/api/vote?poll="+POLL.id,{cache:"no-store"});if(r.ok)votes=await r.json()}catch(e){}render()};
   const send=i=>{try{navigator.sendBeacon("/api/vote?poll="+POLL.id+"&opt="+i)}catch(e){fetch("/api/vote?poll="+POLL.id+"&opt="+i,{method:"POST",keepalive:true}).catch(()=>{})}};
   load();setInterval(load,15000);
+  const pad=n=>String(n).padStart(2,"0");let wasOpen=null;
+  const tickV=()=>{const t=el("vTimer");if(!POLL.ends||!POLL.options.length){t.hidden=true;return}t.hidden=false;
+    const left=new Date(POLL.ends).getTime()-Date.now();const open=left>0;
+    if(open){const s=Math.floor(left/1000);el("vTLabel").textContent="Vote closes in";el("vT").textContent=Math.floor(s/3600)+":"+pad(Math.floor(s%3600/60))+":"+pad(s%60)}
+    else{el("vTLabel").textContent="Voting";el("vT").textContent="CLOSED"}
+    if(wasOpen!==open){wasOpen=open;render()}};
+  setInterval(tickV,1000);tickV();
 }
 </script>
 </body>
