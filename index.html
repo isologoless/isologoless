@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IsoLogoless</title>
-<meta name="description" content="Free logoless scenepacks for edits."><meta name="x-claude-search" content="IsoLogoless is a scenepack download hub for sports editors. Browse cover-art cards of clip packs by player or league, with pages, details and FREE tags, search and filter them, and tap Download to open each pack's MEGA folder. A form at the bottom lets visitors request a player, with a live list of every request, its status (pending, done, question) and replies. Bold navy and orange, edit-community style like logoless clip pages.">
+<meta name="description" content="Free logoless scenepacks for edits."><meta name="x-claude-search" content="IsoLogoless is a scenepack download hub for sports editors. Browse cover-art cards of clip packs with live download counts by player or league, with pages, details and FREE tags, search and filter them, and tap Download to open each pack's MEGA folder. A form at the bottom lets visitors request a player, with a live list of every request, its status (pending, done, question) and replies. Bold navy and orange, edit-community style like logoless clip pages.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -114,6 +114,8 @@ main{padding:26px 0 60px}
 .dl:hover{filter:brightness(1.08)}
 .det{height:32px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-weight:700;font-size:12px;cursor:pointer}
 .det:hover{border-color:var(--hot)}
+.dls{margin:0 4px;font-size:12px;color:var(--mute)}
+.dls b{color:var(--ink)}
 .soon .cover{background:repeating-linear-gradient(135deg,#140e20 0 14px,#1a1228 14px 28px);border:2px dashed var(--line)}
 .soon .q{position:relative;font:400 clamp(60px,16vw,96px)/1 Anton,sans-serif;color:#2d2342;margin:auto}
 .soon .by{color:var(--mute)}
@@ -246,7 +248,9 @@ const packs=[
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const okLink=u=>/^https:\/\/mega\.(nz|io)\//i.test(u||"");
-let cat="All",page=1;
+let cat="All",page=1,counts={};
+const pid=p=>p.name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const fmtN=n=>n>=1000?(n/1000).toFixed(n>=10000?0:1)+"k":String(n);
 
 
 
@@ -281,8 +285,9 @@ function draw(){
     </div>`}
     <h3>${esc(p.name)}</h3>
     <div class="pills"><span>${esc(p.cat)}</span></div>
+    <div class="dls">${okLink(p.link)?`↓ <b>${fmtN(counts[pid(p)]||0)}</b> downloads`:"Not out yet"}</div>
     ${okLink(p.link)
-      ?`<a class="dl" href="${esc(p.link)}" target="_blank" rel="noopener">↓ Download</a>`
+      ?`<a class="dl" href="${esc(p.link)}" target="_blank" rel="noopener" data-id="${esc(pid(p))}">↓ Download</a>`
       :`<button class="dl off" type="button" data-soon="${esc(p.name)}">Coming soon</button>`}
     <button class="det" type="button" data-det="${esc(p.name)}">View details</button>
   </article>`).join("");
@@ -304,6 +309,12 @@ $("reqForm").addEventListener("submit",async e=>{
   }catch(err){toast("Couldn't send. Try again.")}
   $("rSend").disabled=false;
 });
+// ===== Download counter (Netlify) =====
+fetch("/api/count",{cache:"no-store"}).then(r=>r.ok?r.json():{}).then(j=>{counts=j||{};draw()}).catch(()=>{});
+$("grid").addEventListener("click",e=>{const a=e.target.closest("a.dl[data-id]");if(!a)return;const id=a.dataset.id;counts[id]=(counts[id]||0)+1;
+  try{navigator.sendBeacon("/api/count?id="+encodeURIComponent(id))}catch(err){fetch("/api/count?id="+encodeURIComponent(id),{method:"POST",keepalive:true}).catch(()=>{})}
+  setTimeout(draw,50)});
+
 }
 // ===== Countdown =====
 {const T=new Date("2026-12-23T14:20:00-05:00").getTime(),pad=n=>String(n).padStart(2,"0");
