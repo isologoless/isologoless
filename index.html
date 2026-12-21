@@ -19,6 +19,32 @@ button,input{font:inherit}
 </style>
 </head>
 <body>
+<style>
+#gate{position:fixed;inset:0;z-index:100;display:grid;place-items:center;text-align:center;padding:24px;background:#09060f;overflow:hidden}
+#gate::before{content:"";position:absolute;inset:-30px;background:url(cover-bg.jpg) center/cover;opacity:.45;filter:blur(6px)}
+#gate::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 40%,transparent,#09060f 85%)}
+#gate>div{position:relative;z-index:1;display:grid;justify-items:center;gap:14px}
+#gate img{width:min(230px,58vw);aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 4px #9b3dff,0 0 70px #ff5a1f88}
+#gate h2{margin:6px 0 0;font:400 clamp(34px,10vw,64px)/1 Anton,sans-serif;background:linear-gradient(90deg,#ff8a1f,#ff5a1f 40%,#b04dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+#gate p{margin:0;color:#d8cfe8;font-size:15px}
+#gate .cd{margin:4px 0}
+body.locked{overflow:hidden}
+</style>
+<div id="gate" hidden><div>
+  <img src="logo.jpg" alt="IsoLogoless logo">
+  <h2>ISOLOGOLESS</h2>
+  <p>All packs drop in</p>
+  <div class="cd"><div><strong id="gD">0</strong><small>days</small></div><div><strong id="gH">00</strong><small>hours</small></div><div><strong id="gM">00</strong><small>minutes</small></div><div><strong id="gS">00</strong><small>seconds</small></div></div>
+  <p>Wednesday, Dec 23 · 2:20 PM ET</p>
+</div></div>
+<script>
+{const T=new Date("2026-12-23T14:20:00-05:00").getTime(),g=document.getElementById("gate"),pad=n=>String(n).padStart(2,"0");
+if(Date.now()<T){g.hidden=false;document.body.classList.add("locked");
+const tick=()=>{const d=T-Date.now();if(d<=0){g.remove();document.body.classList.remove("locked");clearInterval(iv);return}
+const s=Math.floor(d/1000);document.getElementById("gD").textContent=Math.floor(s/86400);document.getElementById("gH").textContent=pad(Math.floor(s%86400/3600));document.getElementById("gM").textContent=pad(Math.floor(s%3600/60));document.getElementById("gS").textContent=pad(s%60)};
+const iv=setInterval(tick,1000);tick();}else g.remove();}
+</script>
+
 
 <style>
 header{position:sticky;top:0;z-index:6;background:#09060ff0;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
