@@ -38,7 +38,7 @@ body.locked{overflow:hidden}
 <div id="gate" hidden><div>
   <img src="logo.jpg" alt="IsoLogoless logo">
   <h2>ISOLOGOLESS</h2>
-  <p>All packs drop in</p>
+  <p>Website opens in</p>
   <div class="cd"><div><strong id="gD">0</strong><small>days</small></div><div><strong id="gH">00</strong><small>hours</small></div><div><strong id="gM">00</strong><small>minutes</small></div><div><strong id="gS">00</strong><small>seconds</small></div></div>
   <p>Wednesday, Dec 23 · 2:20 PM ET</p>
 </div></div>
@@ -209,7 +209,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding
       <ol style="list-style:none;padding:0;margin:0;display:grid;gap:10px;color:var(--mute)">
         <li class="none" style="background:none;border:0;padding:0">1. Drop the player you want.</li>
         <li class="none" style="background:none;border:0;padding:0">2. We read every request.</li>
-        <li class="none" style="background:none;border:0;padding:0">3. Most-wanted players get packed first. New drops every week.</li>
+        <li class="none" style="background:none;border:0;padding:0">3. Most-wanted players get packed first. New drops every day at 3 PM.</li>
       </ol>
     </div>
   </div>
@@ -263,9 +263,9 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding
 .cd strong{font:400 clamp(28px,8vw,40px)/1 Anton,sans-serif;color:var(--ink)}
 .cd small{color:var(--mute);font-size:11px;text-transform:uppercase;letter-spacing:1px}
 </style>
-<div class="weekly"><b>NEXT DROP IN</b>
+<div class="weekly"><b id="cdTitle">WEBSITE OPENS IN</b>
   <div class="cd" id="cd" aria-live="polite"><div><strong id="cdD">0</strong><small>days</small></div><div><strong id="cdH">00</strong><small>hours</small></div><div><strong id="cdM">00</strong><small>minutes</small></div><div><strong id="cdS">00</strong><small>seconds</small></div></div>
-  <span id="cdMsg">Wednesday, Dec 23 · 2:20 PM ET. New scenepack every week.</span></div>
+  <span id="cdMsg">Wednesday, Dec 23 · 2:20 PM ET</span></div>
 <footer><div class="wrap">© IsoLogoless · Downloads open in MEGA · For edits only</div></footer>
 
 <script>
@@ -354,11 +354,17 @@ $("grid").addEventListener("click",e=>{const a=e.target.closest("a.dl[data-id]")
 
 }
 // ===== Countdown =====
-{const T=new Date("2026-12-23T14:20:00-05:00").getTime(),pad=n=>String(n).padStart(2,"0");
-const tick=()=>{let d=Math.max(0,T-Date.now());const s=Math.floor(d/1000);
-document.getElementById("cdD").textContent=Math.floor(s/86400);document.getElementById("cdH").textContent=pad(Math.floor(s%86400/3600));document.getElementById("cdM").textContent=pad(Math.floor(s%3600/60));document.getElementById("cdS").textContent=pad(s%60);
-if(d<=0){document.getElementById("cdMsg").textContent="New pack is out now!";clearInterval(iv)}};
-const iv=setInterval(tick,1000);tick();}
+{const OPEN=new Date("2026-12-23T14:20:00-05:00").getTime(),DROP_H=15,DROP_M=0,pad=n=>String(n).padStart(2,"0"),g=id=>document.getElementById(id);
+const fmt=new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"});
+const nextDrop=()=>{const now=Date.now(),p={};fmt.formatToParts(new Date(now)).forEach(x=>p[x.type]=+x.value);
+  const off=Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute,p.second)-Math.floor(now/1000)*1000;
+  let t=Date.UTC(p.year,p.month-1,p.day,DROP_H,DROP_M,0)-off;if(t<=now)t+=86400000;return t};
+const tick=()=>{const now=Date.now(),before=now<OPEN,T=before?OPEN:nextDrop();
+  g("cdTitle").textContent=before?"WEBSITE OPENS IN":"NEXT DROP IN";
+  g("cdMsg").textContent=before?"Wednesday, Dec 23 · 2:20 PM ET":"New scenepack drops every day at 3:00 PM ET";
+  const s=Math.max(0,Math.floor((T-now)/1000));
+  g("cdD").textContent=Math.floor(s/86400);g("cdH").textContent=pad(Math.floor(s%86400/3600));g("cdM").textContent=pad(Math.floor(s%3600/60));g("cdS").textContent=pad(s%60)};
+setInterval(tick,1000);tick();}
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#reqForm input,#reqForm select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 <script>
