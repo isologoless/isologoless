@@ -88,6 +88,10 @@ main{padding:26px 0 60px}
 .dl:hover{filter:brightness(1.08)}
 .det{height:32px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-weight:700;font-size:12px;cursor:pointer}
 .det:hover{border-color:var(--hot)}
+.soon .cover{background:repeating-linear-gradient(135deg,#140e20 0 14px,#1a1228 14px 28px);border:2px dashed var(--line)}
+.soon .q{position:relative;font:400 clamp(60px,16vw,96px)/1 Anton,sans-serif;color:#2d2342;margin:auto}
+.soon .by{color:var(--mute)}
+.dl.off{background:#2a1f3d;color:var(--mute);box-shadow:none;cursor:default}
 .pager{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:26px;flex-wrap:wrap}
 .pager button{min-width:46px;height:46px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-weight:800;cursor:pointer}
 .pager button.on{background:repeating-linear-gradient(135deg,#ff5a1f 0 12px,#e6450c 12px 24px);border-color:transparent}
@@ -202,7 +206,8 @@ const packs=[
   {name:"All Teams Immanuel Quickley",img:"covers/quickley.jpg",big:"Quickley",sub:"All teams",cat:"NBA",gb:0,q:"HD",c:["#ce1141","#006bb6"],desc:"Immanuel Quickley clips from every team he's played for.",link:"https://mega.nz/file/bxwmSbZL#mrgiY7CZA7qE_yITynrpi95WyWCeDP1bu8tq8golT4M",isNew:true},
   {name:"Knicks Donte DiVincenzo",img:"covers/divincenzo.jpg",big:"DiVincenzo",sub:"Knicks",cat:"NBA",gb:0,q:"HD",c:["#006bb6","#f58426"],desc:"Donte DiVincenzo with the Knicks.",link:"https://mega.nz/file/v8JlDKbJ#VBR_JrjVLwPNssypXqADUoOODydAlI-txBvoUDh0J0g",isNew:true},
   {name:"All Teams RJ Barrett",img:"covers/barrett.jpg",big:"Barrett",sub:"All teams",cat:"NBA",gb:0,q:"HD",c:["#1d428a","#ce1141"],desc:"RJ Barrett clips from every team he's played for.",link:"https://mega.nz/file/v5ZBgJRI#iaa0bfax8A5-2v-VbfmrEllaNwUQUHspuy-xe0zNvVQ",isNew:true},
-  {name:"Knicks Jose Alvarado 2025-26 + Playoffs",img:"covers/alvarado.jpg",big:"Alvarado",sub:"Knicks · 2025-26 + playoffs",cat:"NBA",gb:0,q:"HD",c:["#006bb6","#f58426"],desc:"Jose Alvarado with the Knicks, 2025-26 season plus playoffs.",link:"https://mega.nz/file/LpYlmACa#xVLNrBuVdrU0RPQxvFy_iw4ADJtsvHzEWwhK8P91dWA",isNew:true}
+  {name:"Knicks Jose Alvarado 2025-26 + Playoffs",img:"covers/alvarado.jpg",big:"Alvarado",sub:"Knicks · 2025-26 + playoffs",cat:"NBA",gb:0,q:"HD",c:["#006bb6","#f58426"],desc:"Jose Alvarado with the Knicks, 2025-26 season plus playoffs.",link:"https://mega.nz/file/LpYlmACa#xVLNrBuVdrU0RPQxvFy_iw4ADJtsvHzEWwhK8P91dWA",isNew:true},
+  {name:"Next pack coming soon",soon:true,cat:"Soon",desc:"A new scenepack drops every week."}
 ];
 // ==========================
 
@@ -213,7 +218,7 @@ let cat="All",page=1;
 
 
 
-const cats=["All",...new Set(packs.map(p=>p.cat))];
+const cats=["All",...new Set(packs.filter(p=>!p.soon).map(p=>p.cat))];
 $("chips").innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
 $("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cat=b.dataset.c;page=1;document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));draw()});
 $("q").addEventListener("input",()=>{page=1;draw()});
@@ -224,11 +229,17 @@ $("detDlg").addEventListener("click",e=>{if(e.target.id==="detDlg")$("detDlg").h
 
 function draw(){
   const q=$("q").value.trim().toLowerCase();
-  const list=packs.filter(p=>(cat==="All"||p.cat===cat)&&(!q||(p.name+" "+p.cat+" "+p.desc).toLowerCase().includes(q)));
+  const list=packs.filter(p=>p.soon?(cat==="All"&&!q):(cat==="All"||p.cat===cat)&&(!q||(p.name+" "+p.cat+" "+p.desc).toLowerCase().includes(q)));
   $("empty").hidden=list.length>0;
   const per=4,pages=Math.max(1,Math.ceil(list.length/per));if(page>pages)page=pages;
   const shown=list.slice((page-1)*per,page*per);
-  $("grid").innerHTML=shown.map(p=>`
+  $("grid").innerHTML=shown.map(p=>p.soon?`
+  <article class="card soon">
+    <div class="cover"><span class="q">?</span><div class="by">New drop every week</div></div>
+    <h3>${esc(p.name)}</h3>
+    <div class="pills"><span>SOON</span></div>
+    <span class="dl off">Coming soon</span>
+  </article>`:`
   <article class="card">
     ${p.img?`<div class="cover img" style="background:#000"><span class="free">FREE</span><img src="${esc(p.img)}" alt="${esc(p.name)} cover" loading="lazy"></div>`:`<div class="cover" style="background:linear-gradient(160deg,${p.c[0]},${p.c[1]})">
       <span class="free">FREE</span>
