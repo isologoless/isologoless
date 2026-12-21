@@ -32,7 +32,7 @@ h1{font:400 clamp(26px,6vw,40px)/1 Anton,Impact,sans-serif;margin:0;letter-spaci
 <header>
   <div class="wrap">
     <div class="top1"><img class="logo" src="logo-sm.jpg" alt="IsoLogoless logo"><h1>ISOLOGOLESS</h1></div>
-    <nav class="tabs"><a href="#packs" class="on">Scenepacks</a></nav>
+    <nav class="tabs"><a href="#packs" class="on">Scenepacks</a><a href="#request">Requests</a><a href="#request">Suggestions</a></nav>
   </div>
 </header>
 
@@ -154,25 +154,30 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding
 #rpSave{background:var(--acc);color:#000}#rpCancel{background:#2a1f3d;color:var(--ink)}
 @media(max-width:760px){.req .wrap{grid-template-columns:1fr}.req .row{grid-template-columns:1fr}}
 </style>
-<section class="req" id="request" hidden>
+<section class="req" id="request">
   <div class="wrap">
     <div>
       <h2>REQUEST A <span>PLAYER</span></h2>
       <p>Want a pack that's not here? Drop the player and it goes on the list.</p>
-      <form id="reqForm">
-        <label>Player name<input id="rName" required maxlength="60" placeholder="e.g. Ja Morant" autocomplete="off"></label>
+      <form id="reqForm" name="request" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="request"><p hidden><label>Skip <input name="bot-field"></label></p>
+        <label>Player name<input id="rName" name="player" required maxlength="60" placeholder="e.g. Ja Morant" autocomplete="off"></label>
         <div class="row">
-          <label>Sport<select id="rSport"><option>NBA</option><option>NFL</option><option>College</option><option>Other</option></select></label>
-          <label>Quality<select id="rQual"><option>4K</option><option>1080p</option><option>Any</option></select></label>
+          <label>Sport<select id="rSport" name="sport"><option>NBA</option><option>NFL</option><option>College</option><option>Other</option></select></label>
+          <label>Quality<select id="rQual" name="quality"><option>4K</option><option>1080p</option><option>Any</option></select></label>
         </div>
-        <label>Clip type (optional)<input id="rType" maxlength="80" placeholder="Dunks, celebrations, slow-mo…"></label>
-        <label>Your @ (optional)<input id="rUser" maxlength="40" placeholder="@yourname"></label>
+        <label>Clip type (optional)<input id="rType" name="clip_type" maxlength="80" placeholder="Dunks, celebrations, slow-mo…"></label>
+        <label>Your @ (optional)<input id="rUser" name="instagram" maxlength="40" placeholder="@yourname"></label>
         <button class="send" id="rSend" type="submit">Send request</button>
       </form>
     </div>
     <div class="top">
-      <h3>ALL REQUESTS <span id="reqCount" class="cnt">0</span> <span id="adminTag" class="atag" hidden>Admin</span></h3>
-      <ol id="topList"><li class="none">Loading…</li></ol>
+      <h3>HOW IT WORKS</h3>
+      <ol style="list-style:none;padding:0;margin:0;display:grid;gap:10px;color:var(--mute)">
+        <li class="none" style="background:none;border:0;padding:0">1. Drop the player you want.</li>
+        <li class="none" style="background:none;border:0;padding:0">2. We read every request.</li>
+        <li class="none" style="background:none;border:0;padding:0">3. Most-wanted players get packed first. New drops every week.</li>
+      </ol>
     </div>
   </div>
 </section>
@@ -181,12 +186,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding
   <h4 id="dTitle"></h4><p id="dDesc"></p><dl id="dList"></dl>
   <div style="display:grid;gap:8px;margin-top:6px"><a class="dl" id="dDl" target="_blank" rel="noopener">↓ Download</a><button class="det" id="dClose" type="button">Close</button></div>
 </div></div>
-<div id="rpDlg" hidden><div class="box" role="dialog" aria-label="Reply to request">
-  <h4>REPLY · <span id="rpFor"></span></h4>
-  <label style="display:grid;gap:6px;font-weight:600;font-size:14px">Status<select id="rpStatus"><option value="open">Pending</option><option value="done">Done</option><option value="question">Question</option></select></label>
-  <label style="display:grid;gap:6px;font-weight:600;font-size:14px">Message<textarea id="rpText" maxlength="300" placeholder="Pack is up! / Which season do you want?"></textarea></label>
-  <div class="btns"><button id="rpCancel" type="button">Cancel</button><button id="rpSave" type="button">Save reply</button></div>
-</div></div>
+
 <div id="toast" role="status"></div>
 <style>
 .weekly{border-top:1px solid var(--line);background:linear-gradient(90deg,#ff5a1f22,#9b3dff22);text-align:center;padding:22px 16px}
@@ -206,8 +206,7 @@ const packs=[
   {name:"All Teams Immanuel Quickley",img:"covers/quickley.jpg",big:"Quickley",sub:"All teams",cat:"NBA",gb:0,q:"HD",c:["#ce1141","#006bb6"],desc:"Immanuel Quickley clips from every team he's played for.",link:"https://mega.nz/file/bxwmSbZL#mrgiY7CZA7qE_yITynrpi95WyWCeDP1bu8tq8golT4M",isNew:true},
   {name:"Knicks Donte DiVincenzo",img:"covers/divincenzo.jpg",big:"DiVincenzo",sub:"Knicks",cat:"NBA",gb:0,q:"HD",c:["#006bb6","#f58426"],desc:"Donte DiVincenzo with the Knicks.",link:"https://mega.nz/file/v8JlDKbJ#VBR_JrjVLwPNssypXqADUoOODydAlI-txBvoUDh0J0g",isNew:true},
   {name:"All Teams RJ Barrett",img:"covers/barrett.jpg",big:"Barrett",sub:"All teams",cat:"NBA",gb:0,q:"HD",c:["#1d428a","#ce1141"],desc:"RJ Barrett clips from every team he's played for.",link:"https://mega.nz/file/v5ZBgJRI#iaa0bfax8A5-2v-VbfmrEllaNwUQUHspuy-xe0zNvVQ",isNew:true},
-  {name:"Knicks Jose Alvarado 2025-26 + Playoffs",img:"covers/alvarado.jpg",big:"Alvarado",sub:"Knicks · 2025-26 + playoffs",cat:"NBA",gb:0,q:"HD",c:["#006bb6","#f58426"],desc:"Jose Alvarado with the Knicks, 2025-26 season plus playoffs.",link:"https://mega.nz/file/LpYlmACa#xVLNrBuVdrU0RPQxvFy_iw4ADJtsvHzEWwhK8P91dWA",isNew:true},
-  {name:"Next pack coming soon",soon:true,cat:"Soon",desc:"A new scenepack drops every week."}
+  {name:"Knicks Jose Alvarado 2025-26 + Playoffs",img:"covers/alvarado.jpg",big:"Alvarado",sub:"Knicks · 2025-26 + playoffs",cat:"NBA",gb:0,q:"HD",c:["#006bb6","#f58426"],desc:"Jose Alvarado with the Knicks, 2025-26 season plus playoffs.",link:"https://mega.nz/file/LpYlmACa#xVLNrBuVdrU0RPQxvFy_iw4ADJtsvHzEWwhK8P91dWA",isNew:true}
 ];
 // ==========================
 
@@ -239,6 +238,7 @@ function draw(){
     <h3>${esc(p.name)}</h3>
     <div class="pills"><span>SOON</span></div>
     <span class="dl off">Coming soon</span>
+    <a class="det" href="#request" style="display:grid;place-items:center;text-decoration:none">Request a player</a>
   </article>`:`
   <article class="card">
     ${p.img?`<div class="cover img" style="background:#000"><span class="free">FREE</span><img src="${esc(p.img)}" alt="${esc(p.name)} cover" loading="lazy"></div>`:`<div class="cover" style="background:linear-gradient(160deg,${p.c[0]},${p.c[1]})">
@@ -258,65 +258,17 @@ function draw(){
 }
 draw();
 let tt;$("grid").addEventListener("click",e=>{const b=e.target.closest("[data-soon]");if(!b)return;const t=$("toast");t.textContent=b.dataset.soon+" pack link coming soon";t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2200)});
-// ===== Requests =====
-const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2400)};
-let db=null;
-let reqDocs=[],replies={},isAdmin=false;
-const fmt=at=>{const d=new Date(at);return isNaN(d)?"":d.toLocaleDateString([], {month:"short",day:"numeric",year:"numeric"})+" · "+d.toLocaleTimeString([], {hour:"numeric",minute:"2-digit"})};
-const ST={done:["Done","st-done"],question:["Question","st-q"],open:["Pending","st-open"]};
-const showTop=()=>{
-  const rows=reqDocs.map(d=>({id:d.id,...d.data()})).filter(r=>r.name).sort((a,b)=>String(b.at).localeCompare(String(a.at)));
-  $("reqCount").textContent=rows.length;
-  $("topList").innerHTML=rows.length?rows.map(r=>{
-    const rp=replies[r.id]||{};const st=ST[rp.status]||ST.open;
-    return `<li data-id="${esc(r.id)}">
-      <div class="lt">
-        <div><b>${esc(r.name)}</b> <em>${esc(r.sport||"")}${r.quality?" · "+esc(r.quality):""}</em> <span class="st ${st[1]}">${st[0]}</span></div>
-        <small>${r.user?esc(r.user):"Anonymous"}${r.type?" — "+esc(r.type):""}</small>
-        ${rp.reply?`<div class="rp"><strong>IsoLogoless:</strong> ${esc(rp.reply)}<span>${esc(fmt(rp.at))}</span></div>`:""}
-        ${isAdmin?`<div class="adm"><button data-a="done">✓ Done</button><button data-a="question">? Question</button><button data-a="reply">Reply</button>${rp.status&&rp.status!=="open"?'<button data-a="open">Reset</button>':""}<button data-a="del" class="del">Delete</button></div>`:""}
-      </div>
-      <time>${esc(fmt(r.at))}</time>
-    </li>`}).join(""):'<li class="none">No requests yet. Be the first.</li>';
-};
-const setReply=async(id,patch)=>{
-  const cur=replies[id]||{};
-  try{await db.doc("replies/"+id).set({status:cur.status||"open",reply:cur.reply||"",...patch,at:new Date().toISOString()})}catch(e){toast("Couldn't save")}
-};
-$("topList").addEventListener("click",async e=>{
-  const b=e.target.closest("[data-a]");if(!b||!isAdmin||!db)return;
-  const id=b.closest("li").dataset.id,a=b.dataset.a;
-  if(a==="reply"){openReply(id);return}
-  if(a==="del"){if(b.dataset.sure){try{await db.doc("requests/"+id).delete();await db.doc("replies/"+id).delete().catch(()=>{});toast("Deleted")}catch(e){toast("Couldn't delete")}}else{b.dataset.sure=1;b.textContent="Tap again";setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent="Delete"}},3000)}return}
-  await setReply(id,{status:a});toast(a==="done"?"Marked done ✓":a==="question"?"Marked as question":"Reset to pending");
-});
-let replyId=null;
-const openReply=id=>{replyId=id;const r=reqDocs.find(d=>d.id===id)?.data()||{};$("rpFor").textContent=r.name||"";$("rpText").value=replies[id]?.reply||"";$("rpStatus").value=replies[id]?.status||"open";$("rpDlg").hidden=false;$("rpText").focus()};
-$("rpCancel").addEventListener("click",()=>{$("rpDlg").hidden=true});
-$("rpDlg").addEventListener("click",e=>{if(e.target.id==="rpDlg")$("rpDlg").hidden=true});
-$("rpSave").addEventListener("click",async()=>{if(!replyId)return;await setReply(replyId,{reply:$("rpText").value.trim(),status:$("rpStatus").value});$("rpDlg").hidden=true;toast("Reply saved")});
-const lt=setTimeout(()=>{if(!db)$("topList").innerHTML='<li class="none">Requests list unavailable right now.</li>'},10000);
-(async()=>{
-  try{db=await window.claude?.use?.("db")}catch(e){db=null}
-  clearTimeout(lt);
-  if(!db){$("topList").innerHTML='<li class="none">Sign in to see and send requests.</li>';return}
-  try{const u=await window.claude?.use?.("user");isAdmin=!!(await u?.canEdit?.())||!!(await u?.isOwner?.())}catch(e){}
-  if(isAdmin)$("adminTag").hidden=false;
-  db.collection("replies").onSnapshot(q=>{replies={};q.docs.forEach(d=>replies[d.id]=d.data());showTop()},()=>{});
-  db.collection("requests").onSnapshot(q=>{reqDocs=q.docs;showTop()},()=>{$("topList").innerHTML='<li class="none">Could not load requests.</li>'});
-})();
+// ===== Requests (Netlify Forms) =====
+const toast=m=>{const el=$("toast");el.textContent=m;el.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("on"),2600)};
 $("reqForm").addEventListener("submit",async e=>{
   e.preventDefault();
-  const name=$("rName").value.trim();
-  if(!name){toast("Type a player name");return}
-  if(!db){toast("Sign in to send a request");return}
+  const f=e.target;if(!$("rName").value.trim()){toast("Type a player name");return}
   $("rSend").disabled=true;
   try{
-    const id=Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-    await db.doc("requests/"+id).set({name,sport:$("rSport").value,quality:$("rQual").value,type:$("rType").value.trim(),user:$("rUser").value.trim(),at:new Date().toISOString()});
-    $("reqForm").reset();
-    toast(name+" requested ✓");
-  }catch(err){toast("Couldn't send. You may not have permission.")}
+    const r=await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(new FormData(f)).toString()});
+    if(!r.ok)throw 0;
+    const n=$("rName").value.trim();f.reset();toast(n+" requested ✓");
+  }catch(err){toast("Couldn't send. Try again.")}
   $("rSend").disabled=false;
 });
 }
