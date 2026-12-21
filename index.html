@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IsoLogoless</title>
-<meta name="description" content="Free logoless scenepacks for edits."><meta name="x-claude-search" content="IsoLogoless is a scenepack download hub for sports editors. Browse cover-art cards of clip packs with live download counts by player or league, with pages, details and FREE tags, search and filter them, and tap Download to open each pack's MEGA folder. A form at the bottom lets visitors request a player, with a live list of every request, its status (pending, done, question) and replies. Bold navy and orange, edit-community style like logoless clip pages.">
+<meta name="description" content="Free logoless scenepacks for edits."><meta name="x-claude-search" content="IsoLogoless is a scenepack download hub for sports editors. Browse cover-art cards of clip packs with live download counts by player or league, with pages, details and FREE tags, search and filter them, and tap Download to open each pack's MEGA folder. A form at the bottom lets visitors request a player and vote on the next pack, with a live list of every request, its status (pending, done, question) and replies. Bold navy and orange, edit-community style like logoless clip pages.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -16,6 +16,11 @@ button,input{font:inherit}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+</style>
+<style>
+body:not([data-v=packs]) [data-view=packs],body:not([data-v=requests]) [data-view=requests],body:not([data-v=vote]) [data-view=vote]{display:none!important}
+[data-view]{animation:slidein .35s ease}
+@keyframes slidein{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -58,7 +63,7 @@ h1{font:400 clamp(26px,6vw,40px)/1 Anton,Impact,sans-serif;margin:0;letter-spaci
 <header>
   <div class="wrap">
     <div class="top1"><img class="logo" src="logo-sm.jpg" alt="IsoLogoless logo"><h1>ISOLOGOLESS</h1></div>
-    <nav class="tabs"><a href="#packs" class="on">Scenepacks</a><a href="#request">Requests</a><a href="#request">Suggestions</a></nav>
+    <nav class="tabs"><a href="#packs" data-t="packs" class="on">Scenepacks</a><a href="#requests" data-t="requests">Requests</a><a href="#vote" data-t="vote">Vote</a></nav>
   </div>
 </header>
 
@@ -71,7 +76,7 @@ h1{font:400 clamp(26px,6vw,40px)/1 Anton,Impact,sans-serif;margin:0;letter-spaci
 .hero h2{margin:0;font:400 clamp(30px,7vw,60px)/.95 Anton,sans-serif;background:linear-gradient(90deg,#ff8a1f,#ff5a1f 40%,#b04dff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p{margin:8px 0 0;color:#d8cfe8;font-size:15px;max-width:40ch}
 </style>
-<section class="hero">
+<section class="hero" data-view="packs">
   <div class="wrap">
     <img src="logo.jpg" alt="IsoLogoless cover">
     <div><h2>FREE LOGOLESS SCENEPACKS</h2><p>Clean clips for edits. Tap download and it opens straight in MEGA.</p></div>
@@ -86,7 +91,7 @@ h1{font:400 clamp(26px,6vw,40px)/1 Anton,Impact,sans-serif;margin:0;letter-spaci
 .chip{flex:none;height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer;font-weight:600;font-size:14px}
 .chip[aria-pressed=true]{background:var(--hot);color:#fff;border-color:var(--hot)}
 </style>
-<div class="bar">
+<div class="bar" data-view="packs">
   <div class="wrap">
     <input id="q" type="search" placeholder="Search player, team, style…" aria-label="Search packs">
     <div class="chips" id="chips" role="toolbar" aria-label="Filter"></div>
@@ -134,7 +139,7 @@ main{padding:26px 0 60px}
 .empty{color:var(--mute);text-align:center;padding:60px 0}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding:22px 0}
 </style>
-<main class="wrap" id="packs">
+<main class="wrap" id="packs" data-view="packs">
     <div class="grid" id="grid"></div>
   <p class="empty" id="empty" hidden>No packs match that.</p>
   <div class="pager" id="pager"></div>
@@ -182,7 +187,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding
 #rpSave{background:var(--acc);color:#000}#rpCancel{background:#2a1f3d;color:var(--ink)}
 @media(max-width:760px){.req .wrap{grid-template-columns:1fr}.req .row{grid-template-columns:1fr}}
 </style>
-<section class="req" id="request">
+<section class="req" id="request" data-view="requests">
   <div class="wrap">
     <div>
       <h2>REQUEST A <span>PLAYER</span></h2>
@@ -207,6 +212,33 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding
         <li class="none" style="background:none;border:0;padding:0">3. Most-wanted players get packed first. New drops every week.</li>
       </ol>
     </div>
+  </div>
+</section>
+
+<style>
+.vote{padding:34px 0 50px;background:radial-gradient(80% 100% at 0% 0%,#2a0f4d55,transparent 60%)}
+.vote h2{margin:0 0 6px;font:400 clamp(36px,9vw,56px)/1 Anton,sans-serif}
+.vote h2 span{color:var(--acc)}
+.vote .q{color:var(--mute);margin:0 0 20px}
+#vList{display:grid;gap:12px;max-width:640px}
+.vopt{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;padding:0 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:700 17px/1.2 Inter,sans-serif;text-align:left;cursor:pointer;width:100%}
+.vopt:hover:not(:disabled){border-color:var(--hot)}
+.vopt:disabled{cursor:default}
+.vopt i{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,#ff5a1f55,#9b3dff55);transition:width .6s ease}
+.vopt span,.vopt b{position:relative}
+.vopt b{font:400 22px/1 Anton,sans-serif}
+.vopt.mine{border-color:var(--acc)}
+.vopt.mine span::after{content:"  ✓ your vote";color:var(--acc);font-size:12px;font-weight:800}
+.vtot{color:var(--mute);font-size:14px;margin:14px 0 0}
+.vempty{max-width:640px;padding:30px 20px;border:2px dashed var(--line);border-radius:16px;text-align:center;color:var(--mute)}
+.vempty b{display:block;font:400 26px/1.1 Anton,sans-serif;color:var(--ink);margin-bottom:6px}
+</style>
+<section class="vote" data-view="vote">
+  <div class="wrap">
+    <h2>VOTE THE <span>NEXT PACK</span></h2>
+    <p class="q" id="vQ">Tap a player to vote. Results show as a percentage.</p>
+    <div id="vList"></div>
+    <p class="vtot" id="vTot"></p>
   </div>
 </section>
 
@@ -275,7 +307,7 @@ function draw(){
     <h3>${esc(p.name)}</h3>
     <div class="pills"><span>SOON</span></div>
     <span class="dl off">Coming soon</span>
-    <a class="det" href="#request" style="display:grid;place-items:center;text-decoration:none">Request a player</a>
+    <a class="det" href="#requests" style="display:grid;place-items:center;text-decoration:none">Request a player</a>
   </article>`:`
   <article class="card">
     ${p.img?`<div class="cover img" style="background:#000">${okLink(p.link)?'<span class="free">FREE</span>':'<span class="free" style="border-color:#ffb21f;color:#ffb21f">SOON</span>'}<img src="${esc(p.img)}" alt="${esc(p.name)} cover" loading="lazy"></div>`:`<div class="cover" style="background:linear-gradient(160deg,${p.c[0]},${p.c[1]})">
@@ -324,5 +356,33 @@ if(d<=0){document.getElementById("cdMsg").textContent="New pack is out now!";cle
 const iv=setInterval(tick,1000);tick();}
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#reqForm input,#reqForm select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script>
+// ===== Tabs (slides) =====
+{const views=["packs","requests","vote"];
+const show=()=>{let v=(location.hash||"#packs").slice(1);if(v==="request")v="requests";if(!views.includes(v))v="packs";
+  document.body.dataset.v=v;document.querySelectorAll(".tabs a").forEach(a=>a.classList.toggle("on",a.dataset.t===v));};
+addEventListener("hashchange",()=>{show();scrollTo(0,0)});show();}
+
+// ===== Vote =====
+{
+  // EDIT HERE: poll id (change it for every new vote) and up to 5 options
+  const POLL={id:"poll-1",options:[]};
+  const el=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+  let votes={};const key="isoVote:"+POLL.id;let mine=null;try{const m=localStorage.getItem(key);mine=m===null?null:+m}catch(e){}
+  function render(){
+    const opts=POLL.options.slice(0,5);
+    if(!opts.length){el("vList").innerHTML='<div class="vempty"><b>NO VOTE RIGHT NOW</b>The next vote opens soon. Check back.</div>';el("vTot").textContent="";return}
+    const tot=opts.reduce((a,_,i)=>a+(votes[i]||0),0);
+    el("vList").innerHTML=opts.map((o,i)=>{const pct=tot?Math.round((votes[i]||0)/tot*100):0;
+      return `<button class="vopt${mine===i?" mine":""}" data-i="${i}" ${mine!==null?"disabled":""}><i style="width:${pct}%"></i><span>${esc(o)}</span><b>${pct}%</b></button>`}).join("");
+    el("vTot").textContent=tot+(tot===1?" vote":" votes")+(mine!==null?" · thanks for voting":" · one vote per person");
+  }
+  el("vList").addEventListener("click",e=>{const b=e.target.closest(".vopt");if(!b||mine!==null)return;const i=+b.dataset.i;
+    mine=i;try{localStorage.setItem(key,String(i))}catch(e){}votes[i]=(votes[i]||0)+1;send(i);render()});
+  const load=async()=>{try{const r=await fetch("/api/vote?poll="+POLL.id,{cache:"no-store"});if(r.ok)votes=await r.json()}catch(e){}render()};
+  const send=i=>{try{navigator.sendBeacon("/api/vote?poll="+POLL.id+"&opt="+i)}catch(e){fetch("/api/vote?poll="+POLL.id+"&opt="+i,{method:"POST",keepalive:true}).catch(()=>{})}};
+  load();setInterval(load,15000);
+}
+</script>
 </body>
 </html>
