@@ -233,6 +233,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding
 // ===== ADD PACKS HERE =====
 // link: your MEGA folder/file link. Leave "" to show "Coming soon".
 const packs=[
+  {name:"Sixers Tyrese Maxey",img:"covers/maxey.jpg",big:"Maxey",sub:"Sixers",cat:"NBA",gb:0,q:"HD",c:["#006bb6","#ed174c"],desc:"Tyrese Maxey with the Sixers. Coming soon.",link:"",isNew:true},
   {name:"All Teams Jaxon Smith-Njigba + College",img:"covers/jsn.jpg",big:"JSN",sub:"All teams + college",cat:"NFL",gb:0,q:"HD",c:["#002244","#69be28"],desc:"Jaxon Smith-Njigba clips from every team plus college.",link:"https://mega.nz/file/TwBGUIiZ#QXu7x4VWxI5YpD2Gyh5qnmBWtFMwcSEEhmDEe0kSo-g",isNew:true},
   {name:"Nets Jordan Poole",img:"covers/poole.jpg",big:"Poole",sub:"Nets",cat:"NBA",gb:0,q:"HD",c:["#000000","#5a5a5a"],desc:"Jordan Poole with the Nets.",link:"https://mega.nz/file/pAlU0BwJ#mWeYAfoTbwQKKiuEuSRdOHX87mahzl6l9PqCDH_ZdW0",isNew:true},
   {name:"All Teams Immanuel Quickley",img:"covers/quickley.jpg",big:"Quickley",sub:"All teams",cat:"NBA",gb:0,q:"HD",c:["#ce1141","#006bb6"],desc:"Immanuel Quickley clips from every team he's played for.",link:"https://mega.nz/file/bxwmSbZL#mrgiY7CZA7qE_yITynrpi95WyWCeDP1bu8tq8golT4M",isNew:true},
@@ -273,7 +274,7 @@ function draw(){
     <a class="det" href="#request" style="display:grid;place-items:center;text-decoration:none">Request a player</a>
   </article>`:`
   <article class="card">
-    ${p.img?`<div class="cover img" style="background:#000"><span class="free">FREE</span><img src="${esc(p.img)}" alt="${esc(p.name)} cover" loading="lazy"></div>`:`<div class="cover" style="background:linear-gradient(160deg,${p.c[0]},${p.c[1]})">
+    ${p.img?`<div class="cover img" style="background:#000">${okLink(p.link)?'<span class="free">FREE</span>':'<span class="free" style="border-color:#ffb21f;color:#ffb21f">SOON</span>'}<img src="${esc(p.img)}" alt="${esc(p.name)} cover" loading="lazy"></div>`:`<div class="cover" style="background:linear-gradient(160deg,${p.c[0]},${p.c[1]})">
       <span class="free">FREE</span>
       <div class="big">${esc(p.big||p.name)}</div>
       <div class="by">IsoLogoless${p.sub?" · "+esc(p.sub):""}</div>
@@ -282,7 +283,7 @@ function draw(){
     <div class="pills"><span>${esc(p.cat)}</span></div>
     ${okLink(p.link)
       ?`<a class="dl" href="${esc(p.link)}" target="_blank" rel="noopener">↓ Download</a>`
-      :`<button class="dl" type="button" data-soon="${esc(p.name)}">↓ Download</button>`}
+      :`<button class="dl off" type="button" data-soon="${esc(p.name)}">Coming soon</button>`}
     <button class="det" type="button" data-det="${esc(p.name)}">View details</button>
   </article>`).join("");
   const nums=[];for(let k=1;k<=pages;k++)if(k<=2||k===pages||Math.abs(k-page)<=1)nums.push(k);else if(nums[nums.length-1]!=="…")nums.push("…");
