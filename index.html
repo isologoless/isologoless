@@ -424,5 +424,34 @@ addEventListener("hashchange",()=>{show();scrollTo(0,0)});show();}
   setInterval(tickV,1000);tickV();
 }
 </script>
+<style>
+#xsnow{position:fixed;inset:0;z-index:4;pointer-events:none}
+.xlights{display:flex;justify-content:space-around;height:30px;position:relative;pointer-events:none;overflow:hidden}
+.xlights::before{content:"";position:absolute;left:0;right:0;top:-8px;height:18px;border-bottom:2px solid #1f3a26;border-radius:0 0 50% 50%/0 0 100% 100%}
+.xlights i{position:relative;top:6px;width:10px;height:16px;border-radius:50% 50% 45% 45%/40% 40% 60% 60%;background:var(--c);box-shadow:0 0 10px 2px var(--c);animation:xtw 1.6s ease-in-out infinite;animation-delay:var(--d)}
+.xlights i::before{content:"";position:absolute;top:-4px;left:2px;width:6px;height:5px;border-radius:2px;background:#2b3a2e}
+@keyframes xtw{0%,100%{opacity:1}50%{opacity:.35}}
+.xtag{display:inline-block;margin-bottom:10px;padding:5px 12px;border-radius:999px;background:#c8102e22;border:1.5px solid #c8102e;color:#ffd7dd;font:800 11px/1 Inter;letter-spacing:2px;text-transform:uppercase}
+</style>
+<script>
+// ===== Christmas theme (auto-off Jan 1, 2027) =====
+{const END=new Date("2027-01-01T00:00:00-05:00").getTime();
+if(Date.now()<END){
+  const cols=["#ff3b3b","#3ddc84","#ffd23f","#4aa8ff","#ff8a1f","#c86bff"];
+  const row=document.createElement("div");row.className="xlights";row.setAttribute("aria-hidden","true");
+  row.innerHTML=Array.from({length:18},(_,i)=>`<i style="--c:${cols[i%6]};--d:${((i*0.27)%1.6).toFixed(2)}s"></i>`).join("");
+  document.querySelector("header")?.appendChild(row);
+  const h=document.querySelector(".hero h2");if(h){const t=document.createElement("span");t.className="xtag";t.textContent="Happy holidays";h.before(t)}
+  if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+    const c=document.createElement("canvas");c.id="xsnow";c.setAttribute("aria-hidden","true");document.body.appendChild(c);
+    const x=c.getContext("2d");let W,H;const F=[];
+    const size=()=>{const r=devicePixelRatio||1;W=c.width=innerWidth*r;H=c.height=innerHeight*r;c.style.width=innerWidth+"px";c.style.height=innerHeight+"px"};
+    size();addEventListener("resize",size);
+    for(let i=0;i<70;i++)F.push({x:Math.random(),y:Math.random(),r:Math.random()*2+0.7,s:Math.random()*0.0012+0.0005,w:Math.random()*6.28});
+    const step=()=>{if(Date.now()>=END){c.remove();return}x.clearRect(0,0,W,H);x.fillStyle="rgba(255,255,255,.75)";const r=devicePixelRatio||1;
+      for(const f of F){f.y+=f.s;f.w+=0.02;f.x+=Math.sin(f.w)*0.0005;if(f.y>1.02){f.y=-0.02;f.x=Math.random()}x.beginPath();x.arc(f.x*W,f.y*H,f.r*r,0,6.283);x.fill()}
+      requestAnimationFrame(step)};step();}
+}}
+</script>
 </body>
 </html>
