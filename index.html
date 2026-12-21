@@ -25,18 +25,30 @@ body:not([data-v=packs]) [data-view=packs],body:not([data-v=requests]) [data-vie
 </head>
 <body>
 <style>
-#gate{position:fixed;inset:0;z-index:100;display:grid;place-items:center;text-align:center;padding:24px;background:#09060f;overflow:hidden}
+#gate{position:fixed;inset:0;z-index:100;display:grid;place-items:center;grid-template-areas:"a";text-align:center;padding:24px;background:#09060f;overflow:hidden}
 #gate::before{content:"";position:absolute;inset:-30px;background:url(cover-bg.jpg) center/cover;opacity:.45;filter:blur(6px)}
 #gate::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 40%,transparent,#09060f 85%)}
-#gate>div{position:relative;z-index:1;display:grid;justify-items:center;gap:14px}
+#gate>.gc{position:relative;z-index:2;display:grid;justify-items:center;gap:14px}
 #gate img{width:min(230px,58vw);aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 4px #9b3dff,0 0 70px #ff5a1f88}
 #gate h2{margin:6px 0 0;font:400 clamp(34px,10vw,64px)/1 Anton,sans-serif;background:linear-gradient(90deg,#ff8a1f,#ff5a1f 40%,#b04dff);-webkit-background-clip:text;background-clip:text;color:transparent}
 #gate p{margin:0;color:#d8cfe8;font-size:15px}
 #gate .cd{margin:4px 0}
+#gate canvas{position:absolute;inset:0;z-index:1;pointer-events:none}
+.lights{position:absolute;left:0;right:0;z-index:2;display:flex;justify-content:space-around;pointer-events:none;padding:0 6px}
+.lights.ltop{top:0}.lights.lbot{bottom:0;transform:scaleY(-1)}
+.lights::before{content:"";position:absolute;left:0;right:0;top:10px;height:22px;border-bottom:2px solid #1f3a26;border-radius:0 0 50% 50%/0 0 100% 100%}
+.lights i{position:relative;top:16px;width:12px;height:20px;border-radius:50% 50% 45% 45%/40% 40% 60% 60%;background:var(--c);box-shadow:0 0 12px 3px var(--c);animation:tw 1.6s ease-in-out infinite;animation-delay:var(--d)}
+.lights i::before{content:"";position:absolute;top:-5px;left:3px;width:6px;height:6px;border-radius:2px;background:#2b3a2e}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.35}}
+.xmas{display:inline-block;padding:6px 14px;border-radius:999px;background:#c8102e22;border:1.5px solid #c8102e;color:#ffd7dd;font:800 12px/1 Inter;letter-spacing:2px;text-transform:uppercase}
+#gate img{box-shadow:0 0 0 4px #9b3dff,0 0 0 9px #ffffff22,0 0 70px #ff5a1f88,0 0 120px #ffffff22}
+.snowcap{position:absolute;left:50%;transform:translateX(-50%);top:-14px;width:78%;height:28px;background:radial-gradient(ellipse at 50% 100%,#fff 0 60%,transparent 62%);filter:drop-shadow(0 2px 3px #0006);z-index:3}
+.logo-wrap{position:relative}
 body.locked{overflow:hidden}
 </style>
-<div id="gate" hidden><div>
-  <img src="logo.jpg" alt="IsoLogoless logo">
+<div id="gate" hidden><canvas id="snow" aria-hidden="true"></canvas><div class="lights ltop" aria-hidden="true"><i style="--c:#ff3b3b;--d:0.00s"></i><i style="--c:#3ddc84;--d:0.27s"></i><i style="--c:#ffd23f;--d:0.54s"></i><i style="--c:#4aa8ff;--d:0.81s"></i><i style="--c:#ff8a1f;--d:1.08s"></i><i style="--c:#c86bff;--d:1.35s"></i><i style="--c:#ff3b3b;--d:0.02s"></i><i style="--c:#3ddc84;--d:0.29s"></i><i style="--c:#ffd23f;--d:0.56s"></i><i style="--c:#4aa8ff;--d:0.83s"></i><i style="--c:#ff8a1f;--d:1.10s"></i><i style="--c:#c86bff;--d:1.37s"></i><i style="--c:#ff3b3b;--d:0.04s"></i><i style="--c:#3ddc84;--d:0.31s"></i></div><div class="lights lbot" aria-hidden="true"><i style="--c:#ff3b3b;--d:0.00s"></i><i style="--c:#3ddc84;--d:0.27s"></i><i style="--c:#ffd23f;--d:0.54s"></i><i style="--c:#4aa8ff;--d:0.81s"></i><i style="--c:#ff8a1f;--d:1.08s"></i><i style="--c:#c86bff;--d:1.35s"></i><i style="--c:#ff3b3b;--d:0.02s"></i><i style="--c:#3ddc84;--d:0.29s"></i><i style="--c:#ffd23f;--d:0.56s"></i><i style="--c:#4aa8ff;--d:0.83s"></i><i style="--c:#ff8a1f;--d:1.10s"></i><i style="--c:#c86bff;--d:1.37s"></i><i style="--c:#ff3b3b;--d:0.04s"></i><i style="--c:#3ddc84;--d:0.31s"></i></div><div class="gc">
+  <span class="xmas">Holiday drop</span>
+  <div class="logo-wrap"><img src="logo.jpg" alt="IsoLogoless logo"></div>
   <h2>ISOLOGOLESS</h2>
   <p>Website opens in</p>
   <div class="cd"><div><strong id="gD">0</strong><small>days</small></div><div><strong id="gH">00</strong><small>hours</small></div><div><strong id="gM">00</strong><small>minutes</small></div><div><strong id="gS">00</strong><small>seconds</small></div></div>
@@ -48,6 +60,14 @@ if(Date.now()<T){g.hidden=false;document.body.classList.add("locked");
 const tick=()=>{const d=T-Date.now();if(d<=0){g.remove();document.body.classList.remove("locked");clearInterval(iv);return}
 const s=Math.floor(d/1000);document.getElementById("gD").textContent=Math.floor(s/86400);document.getElementById("gH").textContent=pad(Math.floor(s%86400/3600));document.getElementById("gM").textContent=pad(Math.floor(s%3600/60));document.getElementById("gS").textContent=pad(s%60)};
 const iv=setInterval(tick,1000);tick();}else g.remove();}
+
+{const c=document.getElementById("snow");if(c&&!matchMedia("(prefers-reduced-motion: reduce)").matches){const x=c.getContext("2d");let W,H,F=[];
+const size=()=>{W=c.width=innerWidth*devicePixelRatio;H=c.height=innerHeight*devicePixelRatio;c.style.width=innerWidth+"px";c.style.height=innerHeight+"px"};
+size();addEventListener("resize",size);
+for(let i=0;i<140;i++)F.push({x:Math.random(),y:Math.random(),r:Math.random()*2.6+0.8,s:Math.random()*0.0015+0.0007,w:Math.random()*6.28});
+const step=()=>{if(!document.getElementById("gate"))return;x.clearRect(0,0,W,H);x.fillStyle="rgba(255,255,255,.9)";
+for(const f of F){f.y+=f.s;f.w+=0.02;f.x+=Math.sin(f.w)*0.0006;if(f.y>1.02){f.y=-0.02;f.x=Math.random()}
+x.beginPath();x.arc(f.x*W,f.y*H,f.r*devicePixelRatio,0,6.283);x.fill()}requestAnimationFrame(step)};step();}}
 </script>
 
 
