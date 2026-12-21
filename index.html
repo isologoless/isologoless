@@ -291,7 +291,7 @@ $("chips").innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c===cat}"
 $("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cat=b.dataset.c;page=1;document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));draw()});
 $("q").addEventListener("input",()=>{page=1;draw()});
 $("pager").addEventListener("click",e=>{const b=e.target.closest("[data-pg]");if(!b||b.disabled)return;page=+b.dataset.pg;draw();$("packs").scrollIntoView({behavior:"smooth"})});
-$("grid").addEventListener("click",e=>{const b=e.target.closest("[data-det]");if(!b)return;const p=packs.find(x=>x.name===b.dataset.det);if(!p)return;$("dTitle").textContent=p.name;$("dDesc").textContent=p.desc||"";$("dList").innerHTML=[["League",p.cat],["Quality",p.q],["Price","Free"]].map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("");if(okLink(p.link)){$("dDl").href=p.link;$("dDl").hidden=false}else $("dDl").hidden=true;$("detDlg").hidden=false});
+$("grid").addEventListener("click",e=>{const b=e.target.closest("[data-det]");if(!b)return;const p=packs.find(x=>x.name===b.dataset.det);if(!p)return;$("dTitle").textContent=p.name;$("dDesc").textContent=p.desc||"";$("dList").innerHTML=[["League",p.cat],["Quality",p.q]].map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("");if(okLink(p.link)){$("dDl").href=p.link;$("dDl").hidden=false}else $("dDl").hidden=true;$("detDlg").hidden=false});
 $("dClose").addEventListener("click",()=>$("detDlg").hidden=true);
 $("detDlg").addEventListener("click",e=>{if(e.target.id==="detDlg")$("detDlg").hidden=true});
 
@@ -310,8 +310,7 @@ function draw(){
     <a class="det" href="#requests" style="display:grid;place-items:center;text-decoration:none">Request a player</a>
   </article>`:`
   <article class="card">
-    ${p.img?`<div class="cover img" style="background:#000">${okLink(p.link)?'<span class="free">FREE</span>':'<span class="free" style="border-color:#ffb21f;color:#ffb21f">SOON</span>'}<img src="${esc(p.img)}" alt="${esc(p.name)} cover" loading="lazy"></div>`:`<div class="cover" style="background:linear-gradient(160deg,${p.c[0]},${p.c[1]})">
-      <span class="free">FREE</span>
+    ${p.img?`<div class="cover img" style="background:#000">${okLink(p.link)?'':'<span class="free" style="border-color:#ffb21f;color:#ffb21f">SOON</span>'}<img src="${esc(p.img)}" alt="${esc(p.name)} cover" loading="lazy"></div>`:`<div class="cover" style="background:linear-gradient(160deg,${p.c[0]},${p.c[1]})">
       <div class="big">${esc(p.big||p.name)}</div>
       <div class="by">IsoLogoless${p.sub?" · "+esc(p.sub):""}</div>
     </div>`}
