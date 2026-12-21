@@ -192,8 +192,14 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding
 .weekly{border-top:1px solid var(--line);background:linear-gradient(90deg,#ff5a1f22,#9b3dff22);text-align:center;padding:22px 16px}
 .weekly b{display:block;font:400 clamp(22px,5vw,32px)/1.05 Anton,sans-serif;background:linear-gradient(90deg,#ff8a1f,#ff5a1f 40%,#b04dff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .weekly span{color:var(--mute);font-size:14px}
+.cd{display:flex;justify-content:center;gap:10px;margin:12px 0 10px}
+.cd div{min-width:68px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:8px 6px;display:grid}
+.cd strong{font:400 clamp(28px,8vw,40px)/1 Anton,sans-serif;color:var(--ink)}
+.cd small{color:var(--mute);font-size:11px;text-transform:uppercase;letter-spacing:1px}
 </style>
-<div class="weekly"><b>NEW SCENEPACK EVERY WEEK</b><span>At least one fresh pack drops weekly. Check back often.</span></div>
+<div class="weekly"><b>NEXT DROP IN</b>
+  <div class="cd" id="cd" aria-live="polite"><div><strong id="cdD">0</strong><small>days</small></div><div><strong id="cdH">00</strong><small>hours</small></div><div><strong id="cdM">00</strong><small>minutes</small></div><div><strong id="cdS">00</strong><small>seconds</small></div></div>
+  <span id="cdMsg">Wednesday, Dec 23 · 2:20 PM ET. New scenepack every week.</span></div>
 <footer><div class="wrap">© IsoLogoless · Downloads open in MEGA · For edits only</div></footer>
 
 <script>
@@ -272,6 +278,12 @@ $("reqForm").addEventListener("submit",async e=>{
   $("rSend").disabled=false;
 });
 }
+// ===== Countdown =====
+{const T=new Date("2026-12-23T14:20:00-05:00").getTime(),pad=n=>String(n).padStart(2,"0");
+const tick=()=>{let d=Math.max(0,T-Date.now());const s=Math.floor(d/1000);
+document.getElementById("cdD").textContent=Math.floor(s/86400);document.getElementById("cdH").textContent=pad(Math.floor(s%86400/3600));document.getElementById("cdM").textContent=pad(Math.floor(s%3600/60));document.getElementById("cdS").textContent=pad(s%60);
+if(d<=0){document.getElementById("cdMsg").textContent="New pack is out now!";clearInterval(iv)}};
+const iv=setInterval(tick,1000);tick();}
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#reqForm input,#reqForm select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
