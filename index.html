@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IsoLogoless</title>
+<meta name="description" content="Free logoless scenepacks for edits."><meta name="x-claude-search" content="IsoLogoless is a scenepack download hub for sports editors. Browse cover-art cards of clip packs by player or league, with pages, details and FREE tags, search and filter them, and tap Download to open each pack's MEGA folder. A form at the bottom lets visitors request a player, with a live list of every request, its status (pending, done, question) and replies. Bold navy and orange, edit-community style like logoless clip pages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#09060f;--card:#140e20;--line:#2a1f3d;--ink:#f5f7ff;--mute:#8f9bbd;--acc:#ff5a1f;--hot:#9b3dff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+button,input{font:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:6;background:#09060ff0;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top1{display:flex;align-items:center;gap:12px;padding:12px 0}
+.logo{flex:none;width:44px;height:44px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #9b3dff,0 0 18px #ff5a1f66}
+h1{font:400 clamp(26px,6vw,40px)/1 Anton,Impact,sans-serif;margin:0;letter-spacing:.5px;background:linear-gradient(90deg,#ff8a1f,#ff5a1f 40%,#b04dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tabs{display:flex;gap:8px;padding:0 0 12px;scrollbar-width:none}
+.tabs a{flex:1 1 0;height:40px;display:grid;place-items:center;padding:0 8px;border-radius:999px;border:1.5px solid var(--line);text-decoration:none;font-weight:700;font-size:14px;color:var(--ink);white-space:nowrap;max-width:180px}
+.tabs a.on{border-color:var(--acc);background:#ff5a1f1a}
+</style>
+<header>
+  <div class="wrap">
+    <div class="top1"><img class="logo" src="logo-sm.jpg" alt="IsoLogoless logo"><h1>ISOLOGOLESS</h1></div>
+    <nav class="tabs"><a href="#packs" class="on">Scenepacks</a></nav>
+  </div>
+</header>
+
+<style>
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero::before{content:"";position:absolute;inset:-20px;background:url(cover-bg.jpg) center/cover;opacity:.55}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#09060f22,#09060f 95%),radial-gradient(60% 80% at 80% 50%,#9b3dff33,transparent)}
+.hero .wrap{position:relative;z-index:1;display:flex;align-items:center;gap:22px;padding:26px 18px}
+.hero img{flex:none;width:clamp(120px,32vw,220px);aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 3px #9b3dff,0 0 50px #ff5a1f66}
+.hero h2{margin:0;font:400 clamp(30px,7vw,60px)/.95 Anton,sans-serif;background:linear-gradient(90deg,#ff8a1f,#ff5a1f 40%,#b04dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:8px 0 0;color:#d8cfe8;font-size:15px;max-width:40ch}
+</style>
+<section class="hero">
+  <div class="wrap">
+    <img src="logo.jpg" alt="IsoLogoless cover">
+    <div><h2>FREE LOGOLESS SCENEPACKS</h2><p>Clean clips for edits. Tap download and it opens straight in MEGA.</p></div>
+  </div>
+</section>
+
+<style>
+.bar{background:#09060fe8;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;gap:12px;align-items:center;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+#q{flex:1 1 220px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;font-size:16px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.chip{flex:none;height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer;font-weight:600;font-size:14px}
+.chip[aria-pressed=true]{background:var(--hot);color:#fff;border-color:var(--hot)}
+</style>
+<div class="bar">
+  <div class="wrap">
+    <input id="q" type="search" placeholder="Search player, team, style…" aria-label="Search packs">
+    <div class="chips" id="chips" role="toolbar" aria-label="Filter"></div>
+  </div>
+</div>
+
+<style>
+main{padding:26px 0 60px}
+.note{color:var(--mute);font-size:13px;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:14px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:7px;display:flex;flex-direction:column;gap:7px;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--hot);transform:translateY(-2px)}
+.cover{position:relative;aspect-ratio:1/1;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:10px 8px}
+.cover::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,#ffffff10 0 2px,transparent 2px 14px),radial-gradient(70% 60% at 50% 30%,#ffffff33,transparent 70%)}
+.cover .big{position:relative;font:400 clamp(24px,7vw,40px)/.85 Anton,sans-serif;text-transform:uppercase;color:#fff;text-shadow:0 4px 14px #0009;word-break:break-word}
+.cover .by{position:relative;font:800 8px/1.3 Inter;height:2.6em;display:flex;align-items:center;letter-spacing:.5px;color:#ffffffcc;margin-top:6px;text-transform:uppercase}
+.cover.img{padding:0}.cover.img::before{display:none}.cover.img img{width:100%;height:100%;object-fit:cover;display:block}
+.free{position:absolute;top:7px;left:7px;z-index:1;display:flex;align-items:center;gap:5px;background:#06120cdd;border:1.5px solid #3ddc84;color:#3ddc84;font:800 9px/1 Inter;letter-spacing:1.2px;padding:4px 7px;border-radius:999px}
+.free::before{content:"";width:7px;height:7px;border-radius:50%;background:#3ddc84}
+.card h3{margin:2px 4px 0;font:400 14px/1.15 Anton,sans-serif;text-transform:uppercase;letter-spacing:.3px;height:2.3em;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin:0 4px}
+.pills span{border:1.5px solid var(--line);border-radius:999px;padding:2px 8px;font:700 10px/1.4 ui-monospace,Menlo,monospace;letter-spacing:1px}
+.pills .g{color:#ffc46b}
+.dl{display:flex;align-items:center;justify-content:center;gap:6px;height:36px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;font-weight:800;font-size:13px;margin-top:auto;color:#fff;background:repeating-linear-gradient(135deg,#ff5a1f 0 14px,#e6450c 14px 28px);box-shadow:0 6px 18px #ff5a1f44}
+.dl:hover{filter:brightness(1.08)}
+.det{height:32px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-weight:700;font-size:12px;cursor:pointer}
+.det:hover{border-color:var(--hot)}
+.pager{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:26px;flex-wrap:wrap}
+.pager button{min-width:46px;height:46px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-weight:800;cursor:pointer}
+.pager button.on{background:repeating-linear-gradient(135deg,#ff5a1f 0 12px,#e6450c 12px 24px);border-color:transparent}
+.pager button:disabled{opacity:.35;cursor:default}
+#detDlg{position:fixed;inset:0;background:#000b;display:grid;place-items:center;z-index:20;padding:16px}
+#detDlg[hidden]{display:none}
+#detDlg .box{width:min(420px,100%);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:10px}
+#detDlg h4{margin:0;font:400 28px/1 Anton,sans-serif;text-transform:uppercase}
+#detDlg p{margin:0;color:var(--mute)}
+#detDlg dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0}
+#detDlg dt{color:var(--mute)}#detDlg dd{margin:0;font-weight:700}
+.empty{color:var(--mute);text-align:center;padding:60px 0}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding:22px 0}
+</style>
+<main class="wrap" id="packs">
+    <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" hidden>No packs match that.</p>
+  <div class="pager" id="pager"></div>
+</main>
+<style>
+.req{border-top:1px solid var(--line);background:radial-gradient(80% 120% at 100% 100%,#2a0f4d 0%,transparent 60%),var(--bg);padding:44px 0 50px}
+.req .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+.req h2{font:400 clamp(36px,6vw,56px)/1 Anton,sans-serif;margin:0 0 8px}
+.req h2 span{color:var(--acc)}
+.req p{color:var(--mute);margin:0 0 18px}
+.req form{display:grid;gap:12px}
+.req label{font-size:14px;font-weight:600;display:grid;gap:6px}
+.req input,.req select{height:46px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;font-size:16px}
+.req .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.req .send{height:48px;border:0;border-radius:10px;background:var(--acc);color:#000;font-weight:800;font-size:16px;cursor:pointer}
+.req .send:disabled{opacity:.5;cursor:default}
+.top{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.top h3{margin:0 0 12px;font:400 24px/1 Anton,sans-serif}
+.top ol{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-height:560px;overflow-y:auto}
+.top .cnt{display:inline-block;background:var(--acc);color:#000;font:800 14px/1 Inter;padding:5px 9px;border-radius:999px;vertical-align:middle;margin-left:6px}
+.top li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border-radius:8px;background:#0f0a18;border-left:3px solid var(--hot)}
+.top li b{font-size:17px}
+.top li em{font-style:normal;color:var(--mute);font-size:13px}
+.top li small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.top li time{flex:none;color:var(--acc);font-weight:700;font-size:13px;text-align:right}
+.top .none{color:var(--mute);font-size:14px}
+.top li{align-items:flex-start}
+.top .lt{display:grid;gap:4px}
+.st{display:inline-block;font:800 11px/1 Inter;padding:4px 7px;border-radius:999px;vertical-align:middle;margin-left:4px}
+.st-open{background:#2d2342;color:#c8d1ee}.st-done{background:#1fbf6a;color:#00150a}.st-q{background:var(--hot);color:#fff}
+.rp{margin-top:4px;padding:8px 10px;border-radius:8px;background:#1d1430;font-size:14px}
+.rp strong{color:var(--acc)}.rp span{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+.adm{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.adm button{height:32px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:#1a1228;color:var(--ink);font-weight:700;font-size:13px;cursor:pointer}
+.adm button:hover{border-color:var(--hot)}.adm .del{color:#ff8a8a}
+.atag{display:inline-block;background:var(--hot);color:#fff;font:800 12px/1 Inter;padding:5px 8px;border-radius:999px;vertical-align:middle}
+#rpDlg{position:fixed;inset:0;background:#000b;display:grid;place-items:center;z-index:20;padding:16px}
+#rpDlg[hidden]{display:none}
+#rpDlg .box{width:min(460px,100%);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:12px}
+#rpDlg h4{margin:0;font:400 26px/1 Anton,sans-serif}
+#rpDlg textarea,#rpDlg select{width:100%;border-radius:10px;border:1px solid var(--line);background:#0f0a18;color:var(--ink);padding:10px 12px;font-size:16px}
+#rpDlg textarea{min-height:110px;resize:vertical}
+#rpDlg .btns{display:flex;gap:8px;justify-content:flex-end}
+#rpDlg .btns button{height:44px;padding:0 16px;border-radius:10px;border:0;font-weight:800;cursor:pointer}
+#rpSave{background:var(--acc);color:#000}#rpCancel{background:#2a1f3d;color:var(--ink)}
+@media(max-width:760px){.req .wrap{grid-template-columns:1fr}.req .row{grid-template-columns:1fr}}
+</style>
+<section class="req" id="request" hidden>
+  <div class="wrap">
+    <div>
+      <h2>REQUEST A <span>PLAYER</span></h2>
+      <p>Want a pack that's not here? Drop the player and it goes on the list.</p>
+      <form id="reqForm">
+        <label>Player name<input id="rName" required maxlength="60" placeholder="e.g. Ja Morant" autocomplete="off"></label>
+        <div class="row">
+          <label>Sport<select id="rSport"><option>NBA</option><option>NFL</option><option>College</option><option>Other</option></select></label>
+          <label>Quality<select id="rQual"><option>4K</option><option>1080p</option><option>Any</option></select></label>
+        </div>
+        <label>Clip type (optional)<input id="rType" maxlength="80" placeholder="Dunks, celebrations, slow-mo…"></label>
+        <label>Your @ (optional)<input id="rUser" maxlength="40" placeholder="@yourname"></label>
+        <button class="send" id="rSend" type="submit">Send request</button>
+      </form>
+    </div>
+    <div class="top">
+      <h3>ALL REQUESTS <span id="reqCount" class="cnt">0</span> <span id="adminTag" class="atag" hidden>Admin</span></h3>
+      <ol id="topList"><li class="none">Loading…</li></ol>
+    </div>
+  </div>
+</section>
+
+<div id="detDlg" hidden><div class="box" role="dialog" aria-label="Pack details">
+  <h4 id="dTitle"></h4><p id="dDesc"></p><dl id="dList"></dl>
+  <div style="display:grid;gap:8px;margin-top:6px"><a class="dl" id="dDl" target="_blank" rel="noopener">↓ Download</a><button class="det" id="dClose" type="button">Close</button></div>
+</div></div>
+<div id="rpDlg" hidden><div class="box" role="dialog" aria-label="Reply to request">
+  <h4>REPLY · <span id="rpFor"></span></h4>
+  <label style="display:grid;gap:6px;font-weight:600;font-size:14px">Status<select id="rpStatus"><option value="open">Pending</option><option value="done">Done</option><option value="question">Question</option></select></label>
+  <label style="display:grid;gap:6px;font-weight:600;font-size:14px">Message<textarea id="rpText" maxlength="300" placeholder="Pack is up! / Which season do you want?"></textarea></label>
+  <div class="btns"><button id="rpCancel" type="button">Cancel</button><button id="rpSave" type="button">Save reply</button></div>
+</div></div>
+<div id="toast" role="status"></div>
+<footer><div class="wrap">© IsoLogoless · Downloads open in MEGA · For edits only</div></footer>
+
+<script>
+{
+// ===== ADD PACKS HERE =====
+// link: your MEGA folder/file link. Leave "" to show "Coming soon".
+const packs=[
+  {name:"All Teams Jaxon Smith-Njigba + College",img:"covers/jsn.jpg",big:"JSN",sub:"All teams + college",cat:"NFL",gb:0,q:"HD",c:["#002244","#69be28"],desc:"Jaxon Smith-Njigba clips from every team plus college.",link:"https://mega.nz/file/TwBGUIiZ#QXu7x4VWxI5YpD2Gyh5qnmBWtFMwcSEEhmDEe0kSo-g",isNew:true},
+  {name:"Nets Jordan Poole",img:"covers/poole.jpg",big:"Poole",sub:"Nets",cat:"NBA",gb:0,q:"HD",c:["#000000","#5a5a5a"],desc:"Jordan Poole with the Nets.",link:"https://mega.nz/file/pAlU0BwJ#mWeYAfoTbwQKKiuEuSRdOHX87mahzl6l9PqCDH_ZdW0",isNew:true},
+  {name:"All Teams Immanuel Quickley",img:"covers/quickley.jpg",big:"Quickley",sub:"All teams",cat:"NBA",gb:0,q:"HD",c:["#ce1141","#006bb6"],desc:"Immanuel Quickley clips from every team he's played for.",link:"https://mega.nz/file/bxwmSbZL#mrgiY7CZA7qE_yITynrpi95WyWCeDP1bu8tq8golT4M",isNew:true},
+  {name:"Knicks Donte DiVincenzo",img:"covers/divincenzo.jpg",big:"DiVincenzo",sub:"Knicks",cat:"NBA",gb:0,q:"HD",c:["#006bb6","#f58426"],desc:"Donte DiVincenzo with the Knicks.",link:"https://mega.nz/file/v8JlDKbJ#VBR_JrjVLwPNssypXqADUoOODydAlI-txBvoUDh0J0g",isNew:true},
+  {name:"All Teams RJ Barrett",img:"covers/barrett.jpg",big:"Barrett",sub:"All teams",cat:"NBA",gb:0,q:"HD",c:["#1d428a","#ce1141"],desc:"RJ Barrett clips from every team he's played for.",link:"https://mega.nz/file/v5ZBgJRI#iaa0bfax8A5-2v-VbfmrEllaNwUQUHspuy-xe0zNvVQ",isNew:true},
+  {name:"Knicks Jose Alvarado 2025-26 + Playoffs",img:"covers/alvarado.jpg",big:"Alvarado",sub:"Knicks · 2025-26 + playoffs",cat:"NBA",gb:0,q:"HD",c:["#006bb6","#f58426"],desc:"Jose Alvarado with the Knicks, 2025-26 season plus playoffs.",link:"https://mega.nz/file/LpYlmACa#xVLNrBuVdrU0RPQxvFy_iw4ADJtsvHzEWwhK8P91dWA",isNew:true}
+];
+// ==========================
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const okLink=u=>/^https:\/\/mega\.(nz|io)\//i.test(u||"");
+let cat="All",page=1;
+
+
+
+const cats=["All",...new Set(packs.map(p=>p.cat))];
+$("chips").innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+$("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cat=b.dataset.c;page=1;document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));draw()});
+$("q").addEventListener("input",()=>{page=1;draw()});
+$("pager").addEventListener("click",e=>{const b=e.target.closest("[data-pg]");if(!b||b.disabled)return;page=+b.dataset.pg;draw();$("packs").scrollIntoView({behavior:"smooth"})});
+$("grid").addEventListener("click",e=>{const b=e.target.closest("[data-det]");if(!b)return;const p=packs.find(x=>x.name===b.dataset.det);if(!p)return;$("dTitle").textContent=p.name;$("dDesc").textContent=p.desc||"";$("dList").innerHTML=[["League",p.cat],["Quality",p.q],["Price","Free"]].map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("");if(okLink(p.link)){$("dDl").href=p.link;$("dDl").hidden=false}else $("dDl").hidden=true;$("detDlg").hidden=false});
+$("dClose").addEventListener("click",()=>$("detDlg").hidden=true);
+$("detDlg").addEventListener("click",e=>{if(e.target.id==="detDlg")$("detDlg").hidden=true});
+
+function draw(){
+  const q=$("q").value.trim().toLowerCase();
+  const list=packs.filter(p=>(cat==="All"||p.cat===cat)&&(!q||(p.name+" "+p.cat+" "+p.desc).toLowerCase().includes(q)));
+  $("empty").hidden=list.length>0;
+  const per=4,pages=Math.max(1,Math.ceil(list.length/per));if(page>pages)page=pages;
+  const shown=list.slice((page-1)*per,page*per);
+  $("grid").innerHTML=shown.map(p=>`
+  <article class="card">
+    ${p.img?`<div class="cover img" style="background:#000"><span class="free">FREE</span><img src="${esc(p.img)}" alt="${esc(p.name)} cover" loading="lazy"></div>`:`<div class="cover" style="background:linear-gradient(160deg,${p.c[0]},${p.c[1]})">
+      <span class="free">FREE</span>
+      <div class="big">${esc(p.big||p.name)}</div>
+      <div class="by">IsoLogoless${p.sub?" · "+esc(p.sub):""}</div>
+    </div>`}
+    <h3>${esc(p.name)}</h3>
+    <div class="pills"><span>${esc(p.cat)}</span></div>
+    ${okLink(p.link)
+      ?`<a class="dl" href="${esc(p.link)}" target="_blank" rel="noopener">↓ Download</a>`
+      :`<button class="dl" type="button" data-soon="${esc(p.name)}">↓ Download</button>`}
+    <button class="det" type="button" data-det="${esc(p.name)}">View details</button>
+  </article>`).join("");
+  const nums=[];for(let k=1;k<=pages;k++)if(k<=2||k===pages||Math.abs(k-page)<=1)nums.push(k);else if(nums[nums.length-1]!=="…")nums.push("…");
+  $("pager").innerHTML=`<button data-pg="${page-1}" ${page===1?"disabled":""}>‹ Prev</button>`+nums.map(k=>k==="…"?'<span style="color:var(--mute)">…</span>':`<button data-pg="${k}" class="${k===page?"on":""}">${k}</button>`).join("")+`<button data-pg="${page+1}" ${page===pages?"disabled":""}>Next ›</button>`;
+}
+draw();
+let tt;$("grid").addEventListener("click",e=>{const b=e.target.closest("[data-soon]");if(!b)return;const t=$("toast");t.textContent=b.dataset.soon+" pack link coming soon";t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2200)});
+// ===== Requests =====
+const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2400)};
+let db=null;
+let reqDocs=[],replies={},isAdmin=false;
+const fmt=at=>{const d=new Date(at);return isNaN(d)?"":d.toLocaleDateString([], {month:"short",day:"numeric",year:"numeric"})+" · "+d.toLocaleTimeString([], {hour:"numeric",minute:"2-digit"})};
+const ST={done:["Done","st-done"],question:["Question","st-q"],open:["Pending","st-open"]};
+const showTop=()=>{
+  const rows=reqDocs.map(d=>({id:d.id,...d.data()})).filter(r=>r.name).sort((a,b)=>String(b.at).localeCompare(String(a.at)));
+  $("reqCount").textContent=rows.length;
+  $("topList").innerHTML=rows.length?rows.map(r=>{
+    const rp=replies[r.id]||{};const st=ST[rp.status]||ST.open;
+    return `<li data-id="${esc(r.id)}">
+      <div class="lt">
+        <div><b>${esc(r.name)}</b> <em>${esc(r.sport||"")}${r.quality?" · "+esc(r.quality):""}</em> <span class="st ${st[1]}">${st[0]}</span></div>
+        <small>${r.user?esc(r.user):"Anonymous"}${r.type?" — "+esc(r.type):""}</small>
+        ${rp.reply?`<div class="rp"><strong>IsoLogoless:</strong> ${esc(rp.reply)}<span>${esc(fmt(rp.at))}</span></div>`:""}
+        ${isAdmin?`<div class="adm"><button data-a="done">✓ Done</button><button data-a="question">? Question</button><button data-a="reply">Reply</button>${rp.status&&rp.status!=="open"?'<button data-a="open">Reset</button>':""}<button data-a="del" class="del">Delete</button></div>`:""}
+      </div>
+      <time>${esc(fmt(r.at))}</time>
+    </li>`}).join(""):'<li class="none">No requests yet. Be the first.</li>';
+};
+const setReply=async(id,patch)=>{
+  const cur=replies[id]||{};
+  try{await db.doc("replies/"+id).set({status:cur.status||"open",reply:cur.reply||"",...patch,at:new Date().toISOString()})}catch(e){toast("Couldn't save")}
+};
+$("topList").addEventListener("click",async e=>{
+  const b=e.target.closest("[data-a]");if(!b||!isAdmin||!db)return;
+  const id=b.closest("li").dataset.id,a=b.dataset.a;
+  if(a==="reply"){openReply(id);return}
+  if(a==="del"){if(b.dataset.sure){try{await db.doc("requests/"+id).delete();await db.doc("replies/"+id).delete().catch(()=>{});toast("Deleted")}catch(e){toast("Couldn't delete")}}else{b.dataset.sure=1;b.textContent="Tap again";setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent="Delete"}},3000)}return}
+  await setReply(id,{status:a});toast(a==="done"?"Marked done ✓":a==="question"?"Marked as question":"Reset to pending");
+});
+let replyId=null;
+const openReply=id=>{replyId=id;const r=reqDocs.find(d=>d.id===id)?.data()||{};$("rpFor").textContent=r.name||"";$("rpText").value=replies[id]?.reply||"";$("rpStatus").value=replies[id]?.status||"open";$("rpDlg").hidden=false;$("rpText").focus()};
+$("rpCancel").addEventListener("click",()=>{$("rpDlg").hidden=true});
+$("rpDlg").addEventListener("click",e=>{if(e.target.id==="rpDlg")$("rpDlg").hidden=true});
+$("rpSave").addEventListener("click",async()=>{if(!replyId)return;await setReply(replyId,{reply:$("rpText").value.trim(),status:$("rpStatus").value});$("rpDlg").hidden=true;toast("Reply saved")});
+const lt=setTimeout(()=>{if(!db)$("topList").innerHTML='<li class="none">Requests list unavailable right now.</li>'},10000);
+(async()=>{
+  try{db=await window.claude?.use?.("db")}catch(e){db=null}
+  clearTimeout(lt);
+  if(!db){$("topList").innerHTML='<li class="none">Sign in to see and send requests.</li>';return}
+  try{const u=await window.claude?.use?.("user");isAdmin=!!(await u?.canEdit?.())||!!(await u?.isOwner?.())}catch(e){}
+  if(isAdmin)$("adminTag").hidden=false;
+  db.collection("replies").onSnapshot(q=>{replies={};q.docs.forEach(d=>replies[d.id]=d.data());showTop()},()=>{});
+  db.collection("requests").onSnapshot(q=>{reqDocs=q.docs;showTop()},()=>{$("topList").innerHTML='<li class="none">Could not load requests.</li>'});
+})();
+$("reqForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const name=$("rName").value.trim();
+  if(!name){toast("Type a player name");return}
+  if(!db){toast("Sign in to send a request");return}
+  $("rSend").disabled=true;
+  try{
+    const id=Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+    await db.doc("requests/"+id).set({name,sport:$("rSport").value,quality:$("rQual").value,type:$("rType").value.trim(),user:$("rUser").value.trim(),at:new Date().toISOString()});
+    $("reqForm").reset();
+    toast(name+" requested ✓");
+  }catch(err){toast("Couldn't send. You may not have permission.")}
+  $("rSend").disabled=false;
+});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#reqForm input,#reqForm select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
