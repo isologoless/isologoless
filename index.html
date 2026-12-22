@@ -451,10 +451,12 @@ $("reqForm").addEventListener("submit",async e=>{
   }catch(err){toast("Couldn't send. Try again.")}
   $("rSend").disabled=false;
 });
-// ===== Download counter (Netlify) =====
-fetch("/api/count",{cache:"no-store"}).then(r=>r.ok?r.json():{}).then(j=>{counts=j||{};draw()}).catch(()=>{});
+// ===== Download counter (Abacus, free counting API) =====
+const ABA="https://abacus.jasoncameron.dev",NS="isologoless-scps",ckey=id=>("dl-"+id).slice(0,64);
+const getN=k=>fetch(ABA+"/get/"+NS+"/"+k,{cache:"no-store"}).then(r=>r.ok?r.json():{value:0}).then(j=>Math.max(0,j.value|0)).catch(()=>0);
+Promise.all(packs.filter(p=>okLink(p.link)).map(p=>getN(ckey(pid(p))).then(n=>[pid(p),n]))).then(a=>{a.forEach(([id,n])=>counts[id]=n);draw()});
 $("grid").addEventListener("click",e=>{const a=e.target.closest("a.dl[data-id]");if(!a)return;const id=a.dataset.id;counts[id]=(counts[id]||0)+1;
-  try{navigator.sendBeacon("/api/count?id="+encodeURIComponent(id))}catch(err){fetch("/api/count?id="+encodeURIComponent(id),{method:"POST",keepalive:true}).catch(()=>{})}
+  fetch(ABA+"/hit/"+NS+"/"+ckey(id),{keepalive:true}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.value>0){counts[id]=j.value;draw()}}).catch(()=>{});
   setTimeout(draw,50)});
 
 }
@@ -498,9 +500,12 @@ addEventListener("hashchange",()=>{show();scrollTo(0,0)});show();}
   }
   el("vList").addEventListener("click",e=>{const b=e.target.closest(".vopt");if(!b||mine!==null||(POLL.ends&&Date.now()>=new Date(POLL.ends).getTime())||(POLL.starts&&Date.now()<new Date(POLL.starts).getTime()))return;const i=+b.dataset.i;
     mine=i;try{localStorage.setItem(key,String(i))}catch(e){}votes[i]=(votes[i]||0)+1;send(i);render()});
-  const load=async()=>{try{const r=await fetch("/api/vote?poll="+POLL.id,{cache:"no-store"});if(r.ok)votes=await r.json()}catch(e){}render()};
-  const send=i=>{try{navigator.sendBeacon("/api/vote?poll="+POLL.id+"&opt="+i)}catch(e){fetch("/api/vote?poll="+POLL.id+"&opt="+i,{method:"POST",keepalive:true}).catch(()=>{})}};
-  load();setInterval(load,15000);
+  const VA="https://abacus.jasoncameron.dev",VNS="isologoless-scps",vk=i=>POLL.id+"-o"+i;
+  const load=async()=>{const n=POLL.options.length;if(!n){render();return}
+    const vals=await Promise.all(POLL.options.map((_,i)=>fetch(VA+"/get/"+VNS+"/"+vk(i),{cache:"no-store"}).then(r=>r.ok?r.json():{value:0}).then(j=>Math.max(0,j.value|0)).catch(()=>votes[i]||0)));
+    const v={};vals.forEach((x,i)=>v[i]=x);if(mine!==null&&(v[mine]||0)<1)v[mine]=1;votes=v;render()};
+  const send=i=>{fetch(VA+"/hit/"+VNS+"/"+vk(i),{keepalive:true}).catch(()=>{})};
+  load();setInterval(load,20000);
   const pad=n=>String(n).padStart(2,"0");let wasOpen=null;
   const tickV=()=>{const t=el("vTimer");if(!POLL.ends||!POLL.options.length){t.hidden=true;return}t.hidden=false;
     const st=POLL.starts?new Date(POLL.starts).getTime():0;if(Date.now()<st){const s2=Math.floor((st-Date.now())/1000);el("vTLabel").textContent="Voting opens in";el("vT").textContent=Math.floor(s2/86400)+"d "+Math.floor(s2%86400/3600)+":"+pad(Math.floor(s2%3600/60))+":"+pad(s2%60);if(wasOpen!=="pre"){wasOpen="pre";render()}return}
