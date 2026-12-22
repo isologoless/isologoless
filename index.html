@@ -165,6 +165,13 @@ main{padding:26px 0 60px}
 .fav{position:absolute;right:8px;bottom:8px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:#09060fcc;color:#fff;font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(4px)}
 .fav.on{color:#ff3b6b;background:#2a0a14e6;box-shadow:0 0 12px #ff3b6b66}
 .fav:active{transform:scale(.9)}
+.recent{margin:0 0 18px}
+.recent h4{margin:0 0 8px;font:400 18px/1 Anton,sans-serif;letter-spacing:.5px;color:var(--mute);text-transform:uppercase}
+.rrow{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.rrow button{flex:none;display:grid;justify-items:center;gap:5px;width:76px;padding:0;border:0;background:none;color:var(--ink);cursor:pointer}
+.rrow img{width:66px;height:66px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--line)}
+.rrow button:hover img{box-shadow:0 0 0 2px var(--acc)}
+.rrow span{font-size:11px;font-weight:700;width:76px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .newtag{position:absolute;top:7px;right:7px;z-index:1;background:var(--acc);color:#000;font:900 10px/1 Inter;letter-spacing:1.5px;padding:5px 8px;border-radius:999px;box-shadow:0 0 14px #ff5a1f88}
 .card.flash{border-color:var(--acc);box-shadow:0 0 0 3px #ff5a1f66}
@@ -190,6 +197,7 @@ main{padding:26px 0 60px}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding:22px 0}
 </style>
 <main class="wrap" id="packs" data-view="packs">
+    <div class="recent" id="recent" hidden><h4>Recently viewed</h4><div class="rrow" id="rrow"></div></div>
     <div class="grid" id="grid"></div>
   <p class="empty" id="empty" hidden>No packs match that.</p>
   <div class="pager" id="pager"></div>
@@ -356,6 +364,10 @@ let cat="All",page=1,counts={},sort="new";
 const isNewP=p=>!!p.added&&Date.now()-new Date(p.added+"T00:00:00-05:00").getTime()<3*864e5;
 let favs=new Set();try{favs=new Set(JSON.parse(localStorage.getItem("isoFavs")||"[]"))}catch(e){}
 const saveFavs=()=>{try{localStorage.setItem("isoFavs",JSON.stringify([...favs]))}catch(e){}};
+let recent=[];try{recent=JSON.parse(localStorage.getItem("isoRecent")||"[]")}catch(e){}
+const seen=id=>{recent=[id,...recent.filter(x=>x!==id)].slice(0,8);try{localStorage.setItem("isoRecent",JSON.stringify(recent))}catch(e){}drawRecent()};
+function drawRecent(){const items=recent.map(id=>packs.find(p=>pid(p)===id)).filter(p=>p&&p.img);$("recent").hidden=!items.length;
+  $("rrow").innerHTML=items.map(p=>`<button type="button" data-go="${esc(pid(p))}"><img src="${esc(p.img)}" alt=""><span>${esc(p.big||p.name)}</span></button>`).join("")}
 const SHARE_BASE="https://isologoless.netlify.app/#p-";
 const pid=p=>p.name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const fmtN=n=>n>=1000?(n/1000).toFixed(n>=10000?0:1)+"k":String(n);
@@ -408,6 +420,9 @@ window.__openPack=id=>{const i=packs.findIndex(p=>pid(p)===id);if(i<0)return;cat
   document.querySelectorAll("#chips .chip").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c==="All"));document.querySelectorAll("#sortc .chip").forEach(x=>x.setAttribute("aria-pressed",x.dataset.s==="new"));
   const vis=packs.filter(p=>!p.soon);page=Math.floor(vis.findIndex(p=>pid(p)===id)/4)+1;draw();
   setTimeout(()=>{const c=document.getElementById("card-"+id);if(c){c.scrollIntoView({behavior:"smooth",block:"center"});c.classList.add("flash");setTimeout(()=>c.classList.remove("flash"),2200)}},120)};
+$("grid").addEventListener("click",e=>{const b=e.target.closest("[data-det],a.dl[data-id],[data-share]");if(!b)return;const id=b.dataset.id||b.dataset.share||pid(packs.find(x=>x.name===b.dataset.det)||{name:""});if(id)seen(id)});
+$("rrow").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)window.__openPack(b.dataset.go)});
+drawRecent();
 $("grid").addEventListener("click",e=>{const b=e.target.closest("[data-fav]");if(!b)return;const id=b.dataset.fav;
   if(favs.has(id)){favs.delete(id);toast("Removed from favorites")}else{favs.add(id);toast("Added to favorites ♥")}saveFavs();draw()});
 $("grid").addEventListener("click",async e=>{const b=e.target.closest("[data-share]");if(!b)return;const url=SHARE_BASE+b.dataset.share;
