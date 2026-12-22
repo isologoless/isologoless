@@ -162,6 +162,9 @@ main{padding:26px 0 60px}
 .det{height:32px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-weight:700;font-size:12px;cursor:pointer}
 .det:hover{border-color:var(--hot)}
 .dls{margin:0 4px;font-size:12px;color:var(--mute)}
+.fav{position:absolute;right:8px;bottom:8px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:#09060fcc;color:#fff;font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(4px)}
+.fav.on{color:#ff3b6b;background:#2a0a14e6;box-shadow:0 0 12px #ff3b6b66}
+.fav:active{transform:scale(.9)}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .newtag{position:absolute;top:7px;right:7px;z-index:1;background:var(--acc);color:#000;font:900 10px/1 Inter;letter-spacing:1.5px;padding:5px 8px;border-radius:999px;box-shadow:0 0 14px #ff5a1f88}
 .card.flash{border-color:var(--acc);box-shadow:0 0 0 3px #ff5a1f66}
@@ -351,14 +354,16 @@ const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const okLink=u=>/^https:\/\/mega\.(nz|io)\//i.test(u||"");
 let cat="All",page=1,counts={},sort="new";
 const isNewP=p=>!!p.added&&Date.now()-new Date(p.added+"T00:00:00-05:00").getTime()<3*864e5;
+let favs=new Set();try{favs=new Set(JSON.parse(localStorage.getItem("isoFavs")||"[]"))}catch(e){}
+const saveFavs=()=>{try{localStorage.setItem("isoFavs",JSON.stringify([...favs]))}catch(e){}};
 const SHARE_BASE="https://isologoless.netlify.app/#p-";
 const pid=p=>p.name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const fmtN=n=>n>=1000?(n/1000).toFixed(n>=10000?0:1)+"k":String(n);
 
 
 
-const cats=["All",...new Set(packs.filter(p=>!p.soon).map(p=>p.cat))];
-$("chips").innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+const cats=["All",...new Set(packs.filter(p=>!p.soon).map(p=>p.cat)),"Fav"];
+$("chips").innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c===cat}" data-c="${esc(c)}">${c==="Fav"?"♥ Favorites":esc(c)}</button>`).join("");
 $("chips").addEventListener("click",e=>{const b=e.target.closest(".chip[data-c]");if(!b)return;cat=b.dataset.c;page=1;document.querySelectorAll("#chips .chip").forEach(x=>x.setAttribute("aria-pressed",x===b));draw()});
 $("sortc").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;sort=b.dataset.s;page=1;document.querySelectorAll("#sortc .chip").forEach(x=>x.setAttribute("aria-pressed",x===b));draw()});
 $("q").addEventListener("input",()=>{page=1;draw()});
@@ -369,9 +374,9 @@ $("detDlg").addEventListener("click",e=>{if(e.target.id==="detDlg")$("detDlg").h
 
 function draw(){
   const q=$("q").value.trim().toLowerCase();
-  const list=packs.filter(p=>p.soon?(cat==="All"&&!q):(cat==="All"||p.cat===cat)&&(!q||(p.name+" "+p.cat+" "+p.desc).toLowerCase().includes(q)));
+  const list=packs.filter(p=>p.soon?(cat==="All"&&!q):(cat==="All"||p.cat===cat||(cat==="Fav"&&favs.has(pid(p))))&&(!q||(p.name+" "+p.cat+" "+p.desc).toLowerCase().includes(q)));
   if(sort==="top")list.sort((a,b)=>(counts[pid(b)]||0)-(counts[pid(a)]||0));
-  $("empty").hidden=list.length>0;
+  $("empty").hidden=list.length>0;$("empty").textContent=cat==="Fav"?"No favorites yet. Tap the ♥ on a pack to save it here.":"No packs match that.";
   const per=4,pages=Math.max(1,Math.ceil(list.length/per));if(page>pages)page=pages;
   const shown=list.slice((page-1)*per,page*per);
   $("grid").innerHTML=shown.map(p=>p.soon?`
@@ -383,7 +388,7 @@ function draw(){
     <a class="det" href="#requests" style="display:grid;place-items:center;text-decoration:none">Request a player</a>
   </article>`:`
   <article class="card" id="card-${esc(pid(p))}">
-    ${p.img?`<div class="cover img" style="background:#000">${isNewP(p)&&okLink(p.link)?'<span class="newtag">NEW</span>':''}${okLink(p.link)?'':'<span class="free" style="border-color:#ffb21f;color:#ffb21f">SOON</span>'}<img src="${esc(p.img)}" alt="${esc(p.name)} cover" loading="lazy"></div>`:`<div class="cover" style="background:linear-gradient(160deg,${p.c[0]},${p.c[1]})">
+    ${p.img?`<div class="cover img" style="background:#000">${isNewP(p)&&okLink(p.link)?'<span class="newtag">NEW</span>':''}${okLink(p.link)?'':'<span class="free" style="border-color:#ffb21f;color:#ffb21f">SOON</span>'}<img src="${esc(p.img)}" alt="${esc(p.name)} cover" loading="lazy"><button class="fav${favs.has(pid(p))?" on":""}" type="button" data-fav="${esc(pid(p))}" aria-label="Favorite ${esc(p.name)}" aria-pressed="${favs.has(pid(p))}">${favs.has(pid(p))?"♥":"♡"}</button></div>`:`<div class="cover" style="background:linear-gradient(160deg,${p.c[0]},${p.c[1]})">
       <div class="big">${esc(p.big||p.name)}</div>
       <div class="by">IsoLogoless${p.sub?" · "+esc(p.sub):""}</div>
     </div>`}
@@ -403,6 +408,8 @@ window.__openPack=id=>{const i=packs.findIndex(p=>pid(p)===id);if(i<0)return;cat
   document.querySelectorAll("#chips .chip").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c==="All"));document.querySelectorAll("#sortc .chip").forEach(x=>x.setAttribute("aria-pressed",x.dataset.s==="new"));
   const vis=packs.filter(p=>!p.soon);page=Math.floor(vis.findIndex(p=>pid(p)===id)/4)+1;draw();
   setTimeout(()=>{const c=document.getElementById("card-"+id);if(c){c.scrollIntoView({behavior:"smooth",block:"center"});c.classList.add("flash");setTimeout(()=>c.classList.remove("flash"),2200)}},120)};
+$("grid").addEventListener("click",e=>{const b=e.target.closest("[data-fav]");if(!b)return;const id=b.dataset.fav;
+  if(favs.has(id)){favs.delete(id);toast("Removed from favorites")}else{favs.add(id);toast("Added to favorites ♥")}saveFavs();draw()});
 $("grid").addEventListener("click",async e=>{const b=e.target.closest("[data-share]");if(!b)return;const url=SHARE_BASE+b.dataset.share;
   try{if(navigator.share&&/iPhone|iPad|Android/i.test(navigator.userAgent)){await navigator.share({title:b.dataset.nm+" scenepack",url});return}}catch(err){if(err&&err.name==="AbortError")return}
   try{await navigator.clipboard.writeText(url);toast("Link copied ✓")}catch(err){toast(url)}});
