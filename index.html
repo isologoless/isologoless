@@ -78,7 +78,7 @@ body.locked{overflow:hidden}
 <script>
 {const T=new Date("2026-12-23T14:20:00-05:00").getTime(),g=document.getElementById("gate"),pad=n=>String(n).padStart(2,"0");
 if(Date.now()<T){g.hidden=false;document.body.classList.add("locked");
-const tick=()=>{const d=T-Date.now();if(d<=0){g.remove();document.body.classList.remove("locked");clearInterval(iv);return}
+const tick=()=>{const d=T-Date.now();if(!g.isConnected){clearInterval(iv);document.body.classList.remove("locked");return}if(d<=0){g.remove();document.body.classList.remove("locked");clearInterval(iv);return}
 const s=Math.floor(d/1000);document.getElementById("gD").textContent=Math.floor(s/86400);document.getElementById("gH").textContent=pad(Math.floor(s%86400/3600));document.getElementById("gM").textContent=pad(Math.floor(s%3600/60));document.getElementById("gS").textContent=pad(s%60)};
 const iv=setInterval(tick,1000);tick();}else g.remove();}
 
@@ -474,7 +474,7 @@ addEventListener("hashchange",()=>{show();scrollTo(0,0)});show();}
 // ===== Vote =====
 {
   // EDIT HERE: poll id (change it for every new vote) and up to 5 options
-  const POLL={id:"poll-1",options:[],ends:""}; // ends: ISO time, e.g. "2026-12-23T20:00:00-05:00" (2 hrs after it opens)
+  const POLL={id:"poll-1",options:["Blazers Ja Morant","Wolves LaMelo Ball","LeBron James","Paul George","Yaxel Lendeborg"],starts:"2026-12-23T14:20:00-05:00",ends:"2026-12-23T16:20:00-05:00"}; // ends: ISO time, e.g. "2026-12-23T20:00:00-05:00" (2 hrs after it opens)
   const el=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
   let votes={};const key="isoVote:"+POLL.id;let mine=null;try{const m=localStorage.getItem(key);mine=m===null?null:+m}catch(e){}
   function render(){
@@ -482,18 +482,20 @@ addEventListener("hashchange",()=>{show();scrollTo(0,0)});show();}
     if(!opts.length){el("vList").innerHTML='<div class="vempty"><b>NO VOTE RIGHT NOW</b>The next vote opens soon. Check back.</div>';el("vTot").textContent="";return}
     const tot=opts.reduce((a,_,i)=>a+(votes[i]||0),0);
     const closed=!!POLL.ends&&Date.now()>=new Date(POLL.ends).getTime();
+    const notYet=!!POLL.starts&&Date.now()<new Date(POLL.starts).getTime();
     const best=closed&&tot?opts.reduce((b,_,i)=>(votes[i]||0)>(votes[b]||0)?i:b,0):-1;
     el("vList").innerHTML=opts.map((o,i)=>{const pct=tot?Math.round((votes[i]||0)/tot*100):0;
-      return `<button class="vopt${mine===i?" mine":""}${best===i?" win":""}" data-i="${i}" ${mine!==null||closed?"disabled":""}><i style="width:${pct}%"></i><span>${esc(o)}</span><b>${pct}%</b></button>`}).join("");
-    el("vTot").textContent=tot+(tot===1?" vote":" votes")+(closed?" · voting closed":mine!==null?" · thanks for voting":" · one vote per person");
+      return `<button class="vopt${mine===i?" mine":""}${best===i?" win":""}" data-i="${i}" ${mine!==null||closed||notYet?"disabled":""}><i style="width:${pct}%"></i><span>${esc(o)}</span><b>${pct}%</b></button>`}).join("");
+    el("vTot").textContent=tot+(tot===1?" vote":" votes")+(notYet?" · voting opens Wed, Dec 23 at 2:20 PM ET":closed?" · voting closed":mine!==null?" · thanks for voting":" · one vote per person");
   }
-  el("vList").addEventListener("click",e=>{const b=e.target.closest(".vopt");if(!b||mine!==null||(POLL.ends&&Date.now()>=new Date(POLL.ends).getTime()))return;const i=+b.dataset.i;
+  el("vList").addEventListener("click",e=>{const b=e.target.closest(".vopt");if(!b||mine!==null||(POLL.ends&&Date.now()>=new Date(POLL.ends).getTime())||(POLL.starts&&Date.now()<new Date(POLL.starts).getTime()))return;const i=+b.dataset.i;
     mine=i;try{localStorage.setItem(key,String(i))}catch(e){}votes[i]=(votes[i]||0)+1;send(i);render()});
   const load=async()=>{try{const r=await fetch("/api/vote?poll="+POLL.id,{cache:"no-store"});if(r.ok)votes=await r.json()}catch(e){}render()};
   const send=i=>{try{navigator.sendBeacon("/api/vote?poll="+POLL.id+"&opt="+i)}catch(e){fetch("/api/vote?poll="+POLL.id+"&opt="+i,{method:"POST",keepalive:true}).catch(()=>{})}};
   load();setInterval(load,15000);
   const pad=n=>String(n).padStart(2,"0");let wasOpen=null;
   const tickV=()=>{const t=el("vTimer");if(!POLL.ends||!POLL.options.length){t.hidden=true;return}t.hidden=false;
+    const st=POLL.starts?new Date(POLL.starts).getTime():0;if(Date.now()<st){const s2=Math.floor((st-Date.now())/1000);el("vTLabel").textContent="Voting opens in";el("vT").textContent=Math.floor(s2/86400)+"d "+Math.floor(s2%86400/3600)+":"+pad(Math.floor(s2%3600/60))+":"+pad(s2%60);if(wasOpen!=="pre"){wasOpen="pre";render()}return}
     const left=new Date(POLL.ends).getTime()-Date.now();const open=left>0;
     if(open){const s=Math.floor(left/1000);el("vTLabel").textContent="Vote closes in";el("vT").textContent=Math.floor(s/3600)+":"+pad(Math.floor(s%3600/60))+":"+pad(s%60)}
     else{el("vTLabel").textContent="Voting";el("vT").textContent="CLOSED"}
