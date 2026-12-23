@@ -400,7 +400,7 @@ function draw(){
     ${okLink(p.link)
       ?`<a class="dl" href="${esc(p.link)}" target="_blank" rel="noopener" data-id="${esc(pid(p))}">↓ Download</a>`
       :`<button class="dl off" type="button" data-soon="${esc(p.name)}">Coming soon</button>`}
-    <div class="row2"><button class="det" type="button" data-det="${esc(p.name)}">Details</button>${okLink(p.link)?`<button class="det" type="button" data-share="${esc(pid(p))}" data-nm="${esc(p.name)}">Share</button>`:""}</div>
+    <div class="row2" style="grid-template-columns:1fr"><button class="det" style="width:100%" type="button" data-det="${esc(p.name)}">Details</button></div>
   </article>`).join("");
   const nums=[];for(let k=1;k<=pages;k++)if(k<=2||k===pages||Math.abs(k-page)<=1)nums.push(k);else if(nums[nums.length-1]!=="…")nums.push("…");
   $("pager").innerHTML=`<button data-pg="${page-1}" ${page===1?"disabled":""}>‹ Prev</button>`+nums.map(k=>k==="…"?'<span style="color:var(--mute)">…</span>':`<button data-pg="${k}" class="${k===page?"on":""}">${k}</button>`).join("")+`<button data-pg="${page+1}" ${page===pages?"disabled":""}>Next ›</button>`;
