@@ -66,30 +66,7 @@ body:not([data-v=packs]) [data-view=packs],body:not([data-v=requests]) [data-vie
 .logo-wrap{position:relative}
 body.locked{overflow:hidden}
 </style>
-<div id="gate" hidden><canvas id="snow" aria-hidden="true"></canvas><div class="lights ltop" aria-hidden="true"><i style="--c:#ff3b3b;--d:0.00s"></i><i style="--c:#3ddc84;--d:0.27s"></i><i style="--c:#ffd23f;--d:0.54s"></i><i style="--c:#4aa8ff;--d:0.81s"></i><i style="--c:#ff8a1f;--d:1.08s"></i><i style="--c:#c86bff;--d:1.35s"></i><i style="--c:#ff3b3b;--d:0.02s"></i><i style="--c:#3ddc84;--d:0.29s"></i><i style="--c:#ffd23f;--d:0.56s"></i><i style="--c:#4aa8ff;--d:0.83s"></i><i style="--c:#ff8a1f;--d:1.10s"></i><i style="--c:#c86bff;--d:1.37s"></i><i style="--c:#ff3b3b;--d:0.04s"></i><i style="--c:#3ddc84;--d:0.31s"></i></div><div class="lights lbot" aria-hidden="true"><i style="--c:#ff3b3b;--d:0.00s"></i><i style="--c:#3ddc84;--d:0.27s"></i><i style="--c:#ffd23f;--d:0.54s"></i><i style="--c:#4aa8ff;--d:0.81s"></i><i style="--c:#ff8a1f;--d:1.08s"></i><i style="--c:#c86bff;--d:1.35s"></i><i style="--c:#ff3b3b;--d:0.02s"></i><i style="--c:#3ddc84;--d:0.29s"></i><i style="--c:#ffd23f;--d:0.56s"></i><i style="--c:#4aa8ff;--d:0.83s"></i><i style="--c:#ff8a1f;--d:1.10s"></i><i style="--c:#c86bff;--d:1.37s"></i><i style="--c:#ff3b3b;--d:0.04s"></i><i style="--c:#3ddc84;--d:0.31s"></i></div><div class="gc">
-  <span class="xmas">Holiday drop</span>
-  <div class="logo-wrap"><img src="logo.jpg" alt="IsoLogoless logo"></div>
-  <h2>ISOLOGOLESS</h2>
-  <p>Website opens in</p>
-  <div class="cd"><div><strong id="gD">0</strong><small>days</small></div><div><strong id="gH">00</strong><small>hours</small></div><div><strong id="gM">00</strong><small>minutes</small></div><div><strong id="gS">00</strong><small>seconds</small></div></div>
-  <p>Today, Dec 22 · 4:51 PM ET</p>
-  <div class="socials" style="padding-top:8px"><span class="lbl">Follow while you wait</span><a class="ig" href="https://www.instagram.com/isologoless" target="_blank" rel="noopener">Instagram <small>@isologoless</small></a><a class="tt" href="https://www.tiktok.com/@isologoless_scps" target="_blank" rel="noopener">TikTok <small>@isologoless_scps</small></a></div>
-</div></div>
-<script>
-{const T=new Date("2026-12-22T16:51:00-05:00").getTime(),g=document.getElementById("gate"),pad=n=>String(n).padStart(2,"0");
-if(Date.now()<T){g.hidden=false;document.body.classList.add("locked");
-const tick=()=>{const d=T-Date.now();if(!g.isConnected){clearInterval(iv);document.body.classList.remove("locked");return}if(d<=0){g.remove();document.body.classList.remove("locked");clearInterval(iv);return}
-const s=Math.floor(d/1000);document.getElementById("gD").textContent=Math.floor(s/86400);document.getElementById("gH").textContent=pad(Math.floor(s%86400/3600));document.getElementById("gM").textContent=pad(Math.floor(s%3600/60));document.getElementById("gS").textContent=pad(s%60)};
-const iv=setInterval(tick,1000);tick();}else g.remove();}
 
-{const c=document.getElementById("snow");if(c&&!matchMedia("(prefers-reduced-motion: reduce)").matches){const x=c.getContext("2d");let W,H,F=[];
-const size=()=>{W=c.width=innerWidth*devicePixelRatio;H=c.height=innerHeight*devicePixelRatio;c.style.width=innerWidth+"px";c.style.height=innerHeight+"px"};
-size();addEventListener("resize",size);
-for(let i=0;i<140;i++)F.push({x:Math.random(),y:Math.random(),r:Math.random()*2.6+0.8,s:Math.random()*0.0015+0.0007,w:Math.random()*6.28});
-const step=()=>{if(!document.getElementById("gate"))return;x.clearRect(0,0,W,H);x.fillStyle="rgba(255,255,255,.9)";
-for(const f of F){f.y+=f.s;f.w+=0.02;f.x+=Math.sin(f.w)*0.0006;if(f.y>1.02){f.y=-0.02;f.x=Math.random()}
-x.beginPath();x.arc(f.x*W,f.y*H,f.r*devicePixelRatio,0,6.283);x.fill()}requestAnimationFrame(step)};step();}}
-</script>
 
 
 <style>
@@ -325,9 +302,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding
 .cd strong{font:400 clamp(28px,8vw,40px)/1 Anton,sans-serif;color:var(--ink)}
 .cd small{color:var(--mute);font-size:11px;text-transform:uppercase;letter-spacing:1px}
 </style>
-<div class="weekly"><b id="cdTitle">WEBSITE OPENS IN</b>
-  <div class="cd" id="cd" aria-live="polite"><div><strong id="cdD">0</strong><small>days</small></div><div><strong id="cdH">00</strong><small>hours</small></div><div><strong id="cdM">00</strong><small>minutes</small></div><div><strong id="cdS">00</strong><small>seconds</small></div></div>
-  <span id="cdMsg">Today, Dec 22 · 4:51 PM ET</span></div>
+
 <style>
 .socials{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:22px 16px 4px}
 .socials a{display:flex;align-items:center;gap:10px;height:50px;padding:0 20px;border-radius:999px;border:0;color:#fff;text-decoration:none;font-weight:800;box-shadow:0 6px 18px #0006}
@@ -373,6 +348,7 @@ const packs=[
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const okLink=u=>/^https:\/\/mega\.(nz|io)\//i.test(u||"");
+packs.splice(0,packs.length,...packs.filter(p=>/^https:\/\/mega\.(nz|io)\//i.test(p.link||"")));
 let cat="All",page=1,counts={},sort="new";
 const isNewP=p=>!!p.added&&Date.now()-new Date(p.added+"T00:00:00-05:00").getTime()<3*864e5;
 let favs=new Set();try{favs=new Set(JSON.parse(localStorage.getItem("isoFavs")||"[]"))}catch(e){}
@@ -464,18 +440,6 @@ $("grid").addEventListener("click",e=>{const a=e.target.closest("a.dl[data-id]")
   setTimeout(draw,50)});
 
 }
-// ===== Countdown =====
-{const OPEN=new Date("2026-12-22T16:51:00-05:00").getTime(),DROP_H=15,DROP_M=0,pad=n=>String(n).padStart(2,"0"),g=id=>document.getElementById(id);
-const fmt=new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"});
-const nextDrop=()=>{const now=Date.now(),p={};fmt.formatToParts(new Date(now)).forEach(x=>p[x.type]=+x.value);
-  const off=Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute,p.second)-Math.floor(now/1000)*1000;
-  let t=Date.UTC(p.year,p.month-1,p.day,DROP_H,DROP_M,0)-off;if(t<=now)t+=86400000;return t};
-const tick=()=>{const now=Date.now(),before=now<OPEN,T=before?OPEN:nextDrop();
-  g("cdTitle").textContent=before?"WEBSITE OPENS IN":"NEXT DROP IN";
-  g("cdMsg").textContent=before?"Today, Dec 22 · 4:51 PM ET":"New scenepack drops every day at 3:00 PM ET";
-  const s=Math.max(0,Math.floor((T-now)/1000));
-  g("cdD").textContent=Math.floor(s/86400);g("cdH").textContent=pad(Math.floor(s%86400/3600));g("cdM").textContent=pad(Math.floor(s%3600/60));g("cdS").textContent=pad(s%60)};
-setInterval(tick,1000);tick();}
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#reqForm input,#reqForm select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 <script>
