@@ -227,7 +227,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding
     <div>
       <h2>REQUEST A <span>PLAYER</span></h2>
       <p>Want a pack that's not here? Drop the player and it goes on the list.</p>
-      <form id="reqForm" name="request" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+      <form id="reqForm">
         <input type="hidden" name="form-name" value="request"><p hidden><label>Skip <input name="bot-field"></label></p>
         <label>Player name<input id="rName" name="player" required maxlength="60" placeholder="e.g. Ja Morant" autocomplete="off"></label>
         <div class="row">
@@ -236,7 +236,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding
         </div>
         <label>Clip type (optional)<input id="rType" name="clip_type" maxlength="80" placeholder="Dunks, celebrations, slow-mo…"></label>
         <label>Your @ (optional)<input id="rUser" name="instagram" maxlength="40" placeholder="@yourname"></label>
-        <button class="send" id="rSend" type="submit">Send request</button>
+        <button class="send" id="rSend" type="submit">Send request on Instagram</button>
       </form>
     </div>
     <div class="top">
@@ -418,18 +418,15 @@ $("grid").addEventListener("click",async e=>{const b=e.target.closest("[data-sha
   try{if(navigator.share&&/iPhone|iPad|Android/i.test(navigator.userAgent)){await navigator.share({title:b.dataset.nm+" scenepack",url});return}}catch(err){if(err&&err.name==="AbortError")return}
   try{await navigator.clipboard.writeText(url);toast("Link copied ✓")}catch(err){toast(url)}});
 let tt;$("grid").addEventListener("click",e=>{const b=e.target.closest("[data-soon]");if(!b)return;const t=$("toast");t.textContent=b.dataset.soon+" pack link coming soon";t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2200)});
-// ===== Requests (Netlify Forms) =====
+// ===== Requests (sent as an Instagram DM to @isologoless) =====
 const toast=m=>{const el=$("toast");el.textContent=m;el.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("on"),2600)};
 $("reqForm").addEventListener("submit",async e=>{
   e.preventDefault();
-  const f=e.target;if(!$("rName").value.trim()){toast("Type a player name");return}
-  $("rSend").disabled=true;
-  try{
-    const r=await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(new FormData(f)).toString()});
-    if(!r.ok)throw 0;
-    const n=$("rName").value.trim();f.reset();toast(n+" requested ✓");
-  }catch(err){toast("Couldn't send. Try again.")}
-  $("rSend").disabled=false;
+  const f=e.target,n=$("rName").value.trim();if(!n){toast("Type a player name");return}
+  const msg="IsoLogoless request: "+n+" ("+$("rSport").value+", "+$("rQual").value+")"+($("rType").value.trim()?" - "+$("rType").value.trim():"");
+  try{await navigator.clipboard.writeText(msg)}catch(err){}
+  window.open("https://ig.me/m/isologoless","_blank","noopener");
+  f.reset();toast("Request copied ✓ Paste it in the DM");
 });
 // ===== Download counter (Abacus, free counting API) =====
 const ABA="https://abacus.jasoncameron.dev",NS="isologoless-scps",ckey=id=>("dl-"+id).slice(0,64);
@@ -452,7 +449,7 @@ addEventListener("hashchange",()=>{show();scrollTo(0,0)});show();}
 // ===== Vote =====
 {
   // EDIT HERE: poll id (change it for every new vote) and up to 5 options
-  const POLL={id:"poll-1",options:["Blazers Ja Morant","Wolves LaMelo Ball","Celtics Paul George","Warriors Yaxel Lendeborg"],imgs:{"Blazers Ja Morant":"covers/morant.jpg","Wolves LaMelo Ball":"covers/lamelo.jpg","Celtics Paul George":"covers/george.jpg","Warriors Yaxel Lendeborg":"covers/lendeborg.jpg"},starts:"2026-12-22T16:51:00-05:00",ends:"2026-12-22T18:51:00-05:00"}; // ends: ISO time, e.g. "2026-12-23T20:00:00-05:00" (2 hrs after it opens)
+  const POLL={id:"poll-2",options:["Warriors Steph Curry","Raiders Fernando Mendoza","Giants Arvell Reese","Jets David Bailey"],imgs:{"Warriors Steph Curry":"covers/curry.jpg","Raiders Fernando Mendoza":"covers/mendoza.jpg","Giants Arvell Reese":"covers/reese.jpg","Jets David Bailey":"covers/bailey.jpg"},starts:"2026-12-22T19:46:00-05:00",ends:"2026-12-22T21:46:00-05:00"}; // ends: ISO time, e.g. "2026-12-23T20:00:00-05:00" (2 hrs after it opens)
   const el=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
   let votes={};const key="isoVote:"+POLL.id;let mine=null;try{const m=localStorage.getItem(key);mine=m===null?null:+m}catch(e){}
   function render(){
@@ -464,7 +461,7 @@ addEventListener("hashchange",()=>{show();scrollTo(0,0)});show();}
     const best=closed&&tot?opts.reduce((b,_,i)=>(votes[i]||0)>(votes[b]||0)?i:b,0):-1;
     el("vList").innerHTML=opts.map((o,i)=>{const pct=tot?Math.round((votes[i]||0)/tot*100):0;
       return `<button class="vopt${mine===i?" mine":""}${best===i?" win":""}" data-i="${i}" ${mine!==null||closed||notYet?"disabled":""}><i style="width:${pct}%"></i><span class="vname">${POLL.imgs&&POLL.imgs[o]?`<img src="${esc(POLL.imgs[o])}" alt="">`:`<em>${esc(o.split(" ").slice(1).map(w=>w[0]).join("").slice(0,2))}</em>`}${esc(o)}</span><b>${pct}%</b></button>`}).join("");
-    el("vTot").textContent=tot+(tot===1?" vote":" votes")+(notYet?" · voting opens today at 4:51 PM ET":closed?" · voting closed":mine!==null?" · thanks for voting":" · one vote per person");
+    el("vTot").textContent=tot+(tot===1?" vote":" votes")+(notYet?" · voting opens soon":closed?" · voting closed":mine!==null?" · thanks for voting":" · one vote per person");
   }
   el("vList").addEventListener("click",e=>{const b=e.target.closest(".vopt");if(!b||mine!==null||(POLL.ends&&Date.now()>=new Date(POLL.ends).getTime())||(POLL.starts&&Date.now()<new Date(POLL.starts).getTime()))return;const i=+b.dataset.i;
     mine=i;try{localStorage.setItem(key,String(i))}catch(e){}votes[i]=(votes[i]||0)+1;send(i);render()});
