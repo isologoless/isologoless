@@ -283,7 +283,6 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding
     <p class="q" id="vQ">Tap a player to vote. Results show as a percentage.</p>
     <div id="vList"></div>
     <p class="vtot" id="vTot"></p>
-    <div class="vtimer" id="vTimer" hidden><small id="vTLabel">Vote closes in</small><strong id="vT">2:00:00</strong></div>
   </div>
 </section>
 
@@ -473,7 +472,7 @@ addEventListener("hashchange",()=>{show();scrollTo(0,0)});show();}
   const send=i=>{fetch(VA+"/hit/"+VNS+"/"+vk(i),{keepalive:true}).catch(()=>{})};
   load();setInterval(load,20000);
   const pad=n=>String(n).padStart(2,"0");let wasOpen=null;
-  const tickV=()=>{const t=el("vTimer");if(!POLL.ends||!POLL.options.length){t.hidden=true;return}t.hidden=false;
+  const tickV=()=>{return;const t=el("vTimer");if(!POLL.ends||!POLL.options.length){t.hidden=true;return}t.hidden=false;
     const st=POLL.starts?new Date(POLL.starts).getTime():0;if(Date.now()<st){const s2=Math.floor((st-Date.now())/1000);el("vTLabel").textContent="Voting opens in";el("vT").textContent=Math.floor(s2/86400)+"d "+Math.floor(s2%86400/3600)+":"+pad(Math.floor(s2%3600/60))+":"+pad(s2%60);if(wasOpen!=="pre"){wasOpen="pre";render()}return}
     const left=new Date(POLL.ends).getTime()-Date.now();const open=left>0;
     if(open){const s=Math.floor(left/1000);el("vTLabel").textContent="Vote closes in";el("vT").textContent=Math.floor(s/3600)+":"+pad(Math.floor(s%3600/60))+":"+pad(s%60)}
