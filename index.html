@@ -328,7 +328,7 @@ const packs=[
   {name:"Giants Arvell Reese",img:"covers/reese.jpg",big:"Reese",sub:"Giants",cat:"NFL",gb:0,q:"4K",c:["#0b2265","#a71930"],desc:"Arvell Reese with the Giants. 4K upscale. Pack by Knick.",link:"https://mega.nz/file/bohVnbpB#LE63sNrgcs-jgt_qQRWlY1p9AIj5O6YmlArBmfs9w30",added:"2026-12-24"},
   {name:"Warriors Steph Curry 2026-27",img:"covers/curry.jpg",big:"Curry",sub:"Warriors",cat:"NBA",gb:0,q:"4K",c:["#1d428a","#ffc72c"],desc:"Steph Curry with the Warriors, 2026-27 season. 4K upscale. Pack by Knick.",link:"https://mega.nz/file/20ADwRSL#Zm_PsdabySynH04dTlZkqBUBouxVyn9RKXV2bJ-feOQ",added:"2026-12-23"},
   {name:"Jets David Bailey",img:"covers/bailey.jpg",big:"Bailey",sub:"Jets",cat:"NFL",gb:0,q:"4K",c:["#125740","#000000"],desc:"David Bailey with the Jets. 4K upscale. Pack by Knick.",link:"https://mega.nz/file/vg5UiLKZ#Vcb_WYMn7mObp5Qj-rE0Yw8ZMUiZ6HwjiuLol_vyvNc",added:"2026-12-23"},
-  {name:"Raiders Fernando Mendoza",img:"covers/mendoza.jpg",big:"Mendoza",sub:"Raiders",cat:"NFL",gb:0,q:"4K",c:["#000000","#a5acaf"],desc:"Fernando Mendoza with the Raiders. 4K upscale. Pack by Knick.",link:"",added:"2026-12-22"},
+  {name:"Raiders Fernando Mendoza",img:"covers/mendoza.jpg",big:"Mendoza",sub:"Raiders",cat:"NFL",gb:0,q:"4K",c:["#000000","#a5acaf"],desc:"Fernando Mendoza with the Raiders. 4K upscale. Pack by Knick.",link:"https://mega.nz/file/uhpTBITb#54AFQK6JdRwGLNyjp0OOTs7ZRDV6FIcDm3u4SSKLbG4",added:"2026-12-24"},
   {name:"Warriors Yaxel Lendeborg",img:"covers/lendeborg.jpg?v=2",big:"Yaxel",sub:"Warriors",cat:"NBA",gb:0,q:"4K",c:["#1d428a","#ffc72c"],desc:"Yaxel Lendeborg with the Warriors. 4K upscale. Pack by Zpreey.",link:"https://mega.nz/file/sF9CARDa#rpan0xdNPcgm3mSolOKVsoXg5doI2hAakh3aCEtl9iM",added:"2026-12-22"},
   {name:"Wolves LaMelo Ball",img:"covers/lamelo.jpg",big:"LaMelo",sub:"Wolves",cat:"NBA",gb:0,q:"4K",c:["#0c2340","#78be20"],desc:"LaMelo Ball with the Timberwolves. 4K upscale. Pack by Knick.",link:"https://mega.nz/file/P9BwGQwJ#bPuKodKYQngCts0P6lgAEJ_6TwK17X4AkK9m3pXCPas",added:"2026-12-22"},
   {name:"Celtics Paul George",img:"covers/george.jpg",big:"George",sub:"Celtics",cat:"NBA",gb:0,q:"4K",c:["#007a33","#000000"],desc:"Paul George with the Celtics. 4K upscale. Pack by Knick.",link:"https://mega.nz/file/q8gwVTCK#y6MYRwTCdZgubnKy4OXqLG8A-t02J3RbNWULfZxs-qY",added:"2026-12-22"},
@@ -449,7 +449,7 @@ addEventListener("hashchange",()=>{show();scrollTo(0,0)});show();}
 // ===== Vote =====
 {
   // EDIT HERE: poll id (change it for every new vote) and up to 5 options
-  const POLL={id:"poll-4",options:["Raiders Fernando Mendoza","Titans Carnell Tate","Bears Rome Odunze","Bears Luther Burden"],imgs:{"Raiders Fernando Mendoza":"covers/mendoza.jpg"},starts:"",ends:""}; // ends: ISO time, e.g. "2026-12-23T20:00:00-05:00" (2 hrs after it opens)
+  const POLL={id:"poll-5",options:["Titans Carnell Tate","Bears Rome Odunze","Bears Luther Burden"],imgs:{},starts:"",ends:""}; // ends: ISO time, e.g. "2026-12-23T20:00:00-05:00" (2 hrs after it opens)
   const el=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
   let votes={};const key="isoVote:"+POLL.id;let mine=null;try{const m=localStorage.getItem(key);mine=m===null?null:+m}catch(e){}
   function render(){
