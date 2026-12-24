@@ -449,7 +449,7 @@ addEventListener("hashchange",()=>{show();scrollTo(0,0)});show();}
 // ===== Vote =====
 {
   // EDIT HERE: poll id (change it for every new vote) and up to 5 options
-  const POLL={id:"poll-2",options:["Warriors Steph Curry","Raiders Fernando Mendoza","Giants Arvell Reese","Jets David Bailey"],imgs:{"Warriors Steph Curry":"covers/curry.jpg","Raiders Fernando Mendoza":"covers/mendoza.jpg","Giants Arvell Reese":"covers/reese.jpg","Jets David Bailey":"covers/bailey.jpg"},starts:"",ends:""}; // ends: ISO time, e.g. "2026-12-23T20:00:00-05:00" (2 hrs after it opens)
+  const POLL={id:"poll-3",options:["Warriors Steph Curry","Raiders Fernando Mendoza","Titans Carnell Tate","Bears Rome Odunze","Bears Luther Burden"],imgs:{"Warriors Steph Curry":"covers/curry.jpg","Raiders Fernando Mendoza":"covers/mendoza.jpg"},starts:"",ends:""}; // ends: ISO time, e.g. "2026-12-23T20:00:00-05:00" (2 hrs after it opens)
   const el=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
   let votes={};const key="isoVote:"+POLL.id;let mine=null;try{const m=localStorage.getItem(key);mine=m===null?null:+m}catch(e){}
   function render(){
