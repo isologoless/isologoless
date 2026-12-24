@@ -324,6 +324,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding
 // ===== ADD PACKS HERE =====
 // link: your MEGA folder/file link. Leave "" to show "Coming soon".
 const packs=[
+  {name:"Titans Carnell Tate",img:"covers/tate.jpg",big:"Tate",sub:"Titans",cat:"NFL",gb:0,q:"4K",c:["#0c2340","#4b92db"],desc:"Carnell Tate with the Titans. 4K upscale. Pack by Knick.",link:"https://mega.nz/file/K5ZjFYrR#SnWPd2l0qFLU_wtDulUBS8WXeYQKbwCDEOGk_ZsOaYc",added:"2026-12-24"},
   {name:"Bills DJ Moore",img:"covers/moore.jpg?v=2",big:"Moore",sub:"Bills",cat:"NFL",gb:0,q:"4K",c:["#00338d","#c60c30"],desc:"DJ Moore with the Bills. 4K upscale. Pack by Zpreey.",link:"https://mega.nz/file/dZZFGbDR#hSVOYtzTZOU8CN2zjen__hOX_mbPdLAubEpyqAWLp44",added:"2026-12-23"},
   {name:"Giants Arvell Reese",img:"covers/reese.jpg",big:"Reese",sub:"Giants",cat:"NFL",gb:0,q:"4K",c:["#0b2265","#a71930"],desc:"Arvell Reese with the Giants. 4K upscale. Pack by Knick.",link:"https://mega.nz/file/bohVnbpB#LE63sNrgcs-jgt_qQRWlY1p9AIj5O6YmlArBmfs9w30",added:"2026-12-24"},
   {name:"Warriors Steph Curry 2026-27",img:"covers/curry.jpg",big:"Curry",sub:"Warriors",cat:"NBA",gb:0,q:"4K",c:["#1d428a","#ffc72c"],desc:"Steph Curry with the Warriors, 2026-27 season. 4K upscale. Pack by Knick.",link:"https://mega.nz/file/20ADwRSL#Zm_PsdabySynH04dTlZkqBUBouxVyn9RKXV2bJ-feOQ",added:"2026-12-23"},
@@ -449,7 +450,7 @@ addEventListener("hashchange",()=>{show();scrollTo(0,0)});show();}
 // ===== Vote =====
 {
   // EDIT HERE: poll id (change it for every new vote) and up to 5 options
-  const POLL={id:"poll-5",options:["Titans Carnell Tate","Bears Rome Odunze","Bears Luther Burden"],imgs:{},starts:"",ends:""}; // ends: ISO time, e.g. "2026-12-23T20:00:00-05:00" (2 hrs after it opens)
+  const POLL={id:"poll-6",options:["Bears Rome Odunze","Bears Luther Burden"],imgs:{},starts:"",ends:""}; // ends: ISO time, e.g. "2026-12-23T20:00:00-05:00" (2 hrs after it opens)
   const el=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
   let votes={};const key="isoVote:"+POLL.id;let mine=null;try{const m=localStorage.getItem(key);mine=m===null?null:+m}catch(e){}
   function render(){
