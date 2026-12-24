@@ -376,7 +376,7 @@ $("detDlg").addEventListener("click",e=>{if(e.target.id==="detDlg")$("detDlg").h
 function draw(){
   const q=$("q").value.trim().toLowerCase();
   const list=packs.filter(p=>p.soon?(cat==="All"&&!q):(cat==="All"||p.cat===cat||(cat==="Fav"&&favs.has(pid(p))))&&(!q||(p.name+" "+p.cat+" "+p.desc).toLowerCase().includes(q)));
-  if(sort==="top")list.sort((a,b)=>(counts[pid(b)]||0)-(counts[pid(a)]||0));
+  if(sort==="new")list.sort((a,b)=>(b.added||"").localeCompare(a.added||""));if(sort==="top")list.sort((a,b)=>(counts[pid(b)]||0)-(counts[pid(a)]||0));
   $("empty").hidden=list.length>0;$("empty").textContent=cat==="Fav"?"No favorites yet. Tap the ♥ on a pack to save it here.":"No packs match that.";
   const per=4,pages=Math.max(1,Math.ceil(list.length/per));if(page>pages)page=pages;
   const shown=list.slice((page-1)*per,page*per);
