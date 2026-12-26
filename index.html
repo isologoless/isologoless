@@ -175,7 +175,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding
   <h2 class="sh"><i>★</i> SCENEPACKS</h2>
   <div class="ptools"><p class="lead">Browse every pack. All free, all 4K, all straight to MEGA.</p><input id="q" type="search" placeholder="Search player or team…" aria-label="Search packs"><div class="row3"><div class="chips" id="chips" role="toolbar" aria-label="Filter"></div><div class="chips" id="sortc" role="toolbar" aria-label="Sort"><button class="chip" data-s="new" aria-pressed="true">Newest</button><button class="chip" data-s="top" aria-pressed="false">Most downloaded</button></div></div></div>
     <div class="recent" id="recent" hidden><h4>Recently viewed</h4><div class="rrow" id="rrow"></div></div>
-    <div class="grid" id="grid"></div>
+    <section id="limsec" hidden><h3 class="subh lim">🔒 LIMITED SCENEPACKS <small>Follow + code to unlock</small></h3><div class="grid" id="limgrid"></div><h3 class="subh">FREE SCENEPACKS <small>Open to everyone</small></h3></section><div class="grid" id="grid"></div>
   <p class="empty" id="empty" hidden>No packs match that.</p>
   <div class="pager" id="pager"></div>
 </main>
@@ -356,7 +356,7 @@ const packs=[
   {name:"Lakers Luka Doncic",img:"covers/doncic.jpg",big:"Doncic",sub:"Lakers",cat:"NBA",gb:0,q:"4K",c:["#552583","#fdb927"],desc:"Luka Doncic with the Lakers. 4K upscale. Pack by Knick.",link:"",added:"2026-12-26"},
   {name:"Lions Jahmyr Gibbs",img:"covers/gibbs.jpg",big:"Gibbs",sub:"Lions",cat:"NFL",gb:0,q:"4K",c:["#0076b6","#b0b7bc"],desc:"Jahmyr Gibbs with the Lions. 4K upscale. Pack by Knick.",link:"",added:"2026-12-26"},
   {name:"Vikings Justin Jefferson",img:"covers/jefferson.jpg",big:"Jefferson",sub:"Vikings",cat:"NFL",gb:0,q:"4K",c:["#4f2683","#ffc62f"],desc:"Justin Jefferson with the Vikings. 4K upscale. Pack by Knick.",link:"",added:"2026-12-26"},
-  {name:"Eagles Joe Milton",img:"covers/milton.jpg",big:"Milton",sub:"Eagles",cat:"NFL",gb:0,q:"4K",c:["#004c54","#000000"],desc:"Joe Milton with the Eagles. 4K upscale. Pack by Knick.",link:"https://mega.nz/file/b5pzCC4I#qujtlte0d_leGuALagZ8MTUziDyg8vIu8E1R-4dv94E",added:"2026-12-25"},
+  {name:"Eagles Joe Milton",img:"covers/milton.jpg",big:"Milton",sub:"Eagles",cat:"NFL",gb:0,q:"4K",c:["#004c54","#000000"],desc:"Joe Milton with the Eagles. 4K upscale. Pack by Knick.",link:"",lock:{"s":"kM1WyjpnvaB4LXB5LoKYWA==","i":"mqTeyN8EedSiPLhQ","c":"mc4i4Z1ikIyFXyn2AifHfqbezWhHIgYPQG1cgQyzjpnlWTACQUUS3gi9EMGiej5t+tsYXvnu+4+VZzVgq3OWF3wgpxVcivMBsgFLPeD6xyspHdasXsVLOyA="},added:"2026-12-25"},
   {name:"Titans Carnell Tate",img:"covers/tate.jpg",big:"Tate",sub:"Titans",cat:"NFL",gb:0,q:"4K",c:["#0c2340","#4b92db"],desc:"Carnell Tate with the Titans. 4K upscale. Pack by Knick.",link:"https://mega.nz/file/K5ZjFYrR#SnWPd2l0qFLU_wtDulUBS8WXeYQKbwCDEOGk_ZsOaYc",added:"2026-12-24"},
   {name:"Bills DJ Moore",img:"covers/moore.jpg?v=2",big:"Moore",sub:"Bills",cat:"NFL",gb:0,q:"4K",c:["#00338d","#c60c30"],desc:"DJ Moore with the Bills. 4K upscale. Pack by Zpreey.",link:"https://mega.nz/file/dZZFGbDR#hSVOYtzTZOU8CN2zjen__hOX_mbPdLAubEpyqAWLp44",added:"2026-12-23"},
   {name:"Giants Arvell Reese",img:"covers/reese.jpg",big:"Reese",sub:"Giants",cat:"NFL",gb:0,q:"4K",c:["#0b2265","#a71930"],desc:"Arvell Reese with the Giants. 4K upscale. Pack by Knick.",link:"https://mega.nz/file/bohVnbpB#LE63sNrgcs-jgt_qQRWlY1p9AIj5O6YmlArBmfs9w30",added:"2026-12-24"},
@@ -382,8 +382,8 @@ const packs=[
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const okLink=u=>/^https:\/\/mega\.(nz|io)\//i.test(u||"");
-packs.splice(0,packs.length,...packs.filter(p=>p.wip||/^https:\/\/mega\.(nz|io)\//i.test(p.link||"")));
-let cat="All",page=1,counts={},sort="new";try{counts=JSON.parse(localStorage.getItem("isoMaxDl")||"{}")||{}}catch(e){counts={}}
+packs.splice(0,packs.length,...packs.filter(p=>p.lock||p.wip||/^https:\/\/mega\.(nz|io)\//i.test(p.link||"")));
+window.__packs=packs;let cat="All",page=1,counts={},sort="new";try{counts=JSON.parse(localStorage.getItem("isoMaxDl")||"{}")||{}}catch(e){counts={}}
 const isNewP=p=>!!p.added&&Date.now()-new Date(p.added+"T00:00:00-05:00").getTime()<3*864e5;
 let favs=new Set();try{favs=new Set(JSON.parse(localStorage.getItem("isoFavs")||"[]"))}catch(e){}
 const saveFavs=()=>{try{localStorage.setItem("isoFavs",JSON.stringify([...favs]))}catch(e){}};
@@ -404,20 +404,20 @@ $("chips").addEventListener("click",e=>{const b=e.target.closest(".chip[data-c]"
 $("sortc").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;sort=b.dataset.s;page=1;document.querySelectorAll("#sortc .chip").forEach(x=>x.setAttribute("aria-pressed",x===b));draw()});
 $("q").addEventListener("input",()=>{page=1;draw()});
 $("pager").addEventListener("click",e=>{const b=e.target.closest("[data-pg]");if(!b||b.disabled)return;page=+b.dataset.pg;draw();$("packs").scrollIntoView({behavior:"smooth"})});
-$("grid").addEventListener("click",e=>{const b=e.target.closest("[data-det]");if(!b)return;const p=packs.find(x=>x.name===b.dataset.det);if(!p)return;$("dTitle").textContent=p.name;$("dDesc").textContent=p.desc||"";$("dList").innerHTML=[["League",p.cat],["Quality",p.q]].map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("");if(okLink(p.link)){$("dDl").href=p.link;$("dDl").hidden=false}else $("dDl").hidden=true;$("detDlg").hidden=false});
+$("packs").addEventListener("click",e=>{const b=e.target.closest("[data-det]");if(!b)return;const p=packs.find(x=>x.name===b.dataset.det);if(!p)return;$("dTitle").textContent=p.name;$("dDesc").textContent=p.desc||"";$("dList").innerHTML=[["League",p.cat],["Quality",p.q]].map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("");if(okLink(p.link)){$("dDl").href=p.link;$("dDl").hidden=false}else $("dDl").hidden=true;$("detDlg").hidden=false});
 $("dClose").addEventListener("click",()=>$("detDlg").hidden=true);
 $("detDlg").addEventListener("click",e=>{if(e.target.id==="detDlg")$("detDlg").hidden=true});
 
 function draw(){
   try{localStorage.setItem("isoMaxDl",JSON.stringify(counts))}catch(e){}
-  {const sp=document.getElementById("stPacks"),sd=document.getElementById("stDl");if(sp)sp.textContent=packs.filter(p=>okLink(p.link)).length;if(sd)sd.textContent=fmtN(Object.values(counts).reduce((a,b)=>a+(b|0),0));}
+  {const sp=document.getElementById("stPacks"),sd=document.getElementById("stDl");if(sp)sp.textContent=packs.filter(p=>okLink(p.link)||p.lock).length;if(sd)sd.textContent=fmtN(Object.values(counts).reduce((a,b)=>a+(b|0),0));}
   const q=$("q").value.trim().toLowerCase();
-  const list=packs.filter(p=>p.soon?(cat==="All"&&!q):(cat==="All"||p.cat===cat||(cat==="Fav"&&favs.has(pid(p))))&&(!q||(p.name+" "+p.cat+" "+p.desc).toLowerCase().includes(q)));
+  const list=packs.filter(p=>!p.lock).filter(p=>p.soon?(cat==="All"&&!q):(cat==="All"||p.cat===cat||(cat==="Fav"&&favs.has(pid(p))))&&(!q||(p.name+" "+p.cat+" "+p.desc).toLowerCase().includes(q)));
   if(sort==="new")list.sort((a,b)=>(b.added||"").localeCompare(a.added||""));if(sort==="top")list.sort((a,b)=>(counts[pid(b)]||0)-(counts[pid(a)]||0));
   $("empty").hidden=list.length>0;$("empty").textContent=cat==="Fav"?"No favorites yet. Tap the ♥ on a pack to save it here.":"No packs match that.";
   const per=innerWidth>=900?9:6,pages=Math.max(1,Math.ceil(list.length/per));if(page>pages)page=pages;
   const shown=list.slice((page-1)*per,page*per);
-  $("grid").innerHTML=shown.map(p=>p.soon?`
+  const __card=p=>p.soon?`
   <article class="card soon">
     <div class="cover"><span class="q">?</span><div class="by">New drop every week</div></div>
     <h3>${esc(p.name)}</h3>
@@ -426,18 +426,19 @@ function draw(){
     <a class="det" href="#requests" style="display:grid;place-items:center;text-decoration:none">Request a player</a>
   </article>`:`
   <article class="card" id="card-${esc(pid(p))}">
-    ${p.img?`<div class="cover img" style="background:#000">${isNewP(p)&&okLink(p.link)?'<span class="newtag">NEW</span>':''}${okLink(p.link)?'':`<span class="free" style="border-color:#ffb21f;color:#ffb21f">${p.wip?"IN PROGRESS":"SOON"}</span>`}<img src="${esc(p.img)}" alt="${esc(p.name)} cover" loading="lazy"><button class="fav${favs.has(pid(p))?" on":""}" type="button" data-fav="${esc(pid(p))}" aria-label="Favorite ${esc(p.name)}" aria-pressed="${favs.has(pid(p))}">${favs.has(pid(p))?"♥":"♡"}</button></div>`:`<div class="cover" style="background:linear-gradient(160deg,${p.c[0]},${p.c[1]})">
+    ${p.img?`<div class="cover img" style="background:#000">${isNewP(p)&&okLink(p.link)?'<span class="newtag">NEW</span>':''}${okLink(p.link)||p.lock?'':`<span class="free" style="border-color:#ffb21f;color:#ffb21f">${p.wip?"IN PROGRESS":"SOON"}</span>`}${p.lock?`<span class="limtag">${okLink(p.link)?"🔓":"🔒"} LIMITED</span>`:""}<img src="${esc(p.img)}" alt="${esc(p.name)} cover" loading="lazy"><button class="fav${favs.has(pid(p))?" on":""}" type="button" data-fav="${esc(pid(p))}" aria-label="Favorite ${esc(p.name)}" aria-pressed="${favs.has(pid(p))}">${favs.has(pid(p))?"♥":"♡"}</button></div>`:`<div class="cover" style="background:linear-gradient(160deg,${p.c[0]},${p.c[1]})">
       <div class="big">${esc(p.big||p.name)}</div>
       <div class="by">IsoLogoless${p.sub?" · "+esc(p.sub):""}</div>
     </div>`}
     <h3>${esc(p.name)}</h3>
     <div class="pills"><span>${esc(p.cat)}</span></div>
-    <div class="dls">${okLink(p.link)?`↓ <b>${fmtN(counts[pid(p)]||0)}</b> downloads`:(p.wip?"Fixing the download":"Not out yet")}</div>
+    <div class="dls">${okLink(p.link)||p.lock?`↓ <b>${fmtN(counts[pid(p)]||0)}</b> downloads`:(p.wip?"Fixing the download":"Not out yet")}</div>
     ${okLink(p.link)
       ?`<a class="dl" href="${esc(p.link)}" target="_blank" rel="noopener" data-id="${esc(pid(p))}">↓ Download</a>`
+      :p.lock?`<div class="fol2"><b>1</b><span>Follow us</span></div><div class="folrow"><a class="ttfollow tt" href="https://www.tiktok.com/@isologoless_scps" target="_blank" rel="noopener" data-follow="${esc(pid(p))}">TikTok ↗</a><a class="ttfollow ig" href="https://www.instagram.com/isologoless" target="_blank" rel="noopener" data-follow="${esc(pid(p))}">Instagram ↗</a></div><form class="lockf" data-lock="${esc(pid(p))}"><b class="stp">2</b><input inputmode="numeric" autocomplete="off" maxlength="12" placeholder="Code in bio" aria-label="Unlock code for ${esc(p.name)}"><button type="submit">Unlock</button></form>`
       :`<button class="dl off" type="button" data-soon="${esc(p.name)}">${p.wip?"In progress":"Coming soon"}</button>`}
     <div class="row2" style="grid-template-columns:1fr"><button class="det" style="width:100%" type="button" data-det="${esc(p.name)}">Details</button></div>
-  </article>`).join("");
+  </article>`;$("grid").innerHTML=shown.map(__card).join("");{const L=packs.filter(p=>p.lock&&(cat==="All"||p.cat===cat||(cat==="Fav"&&favs.has(pid(p))))&&(!q||(p.name+" "+p.cat+" "+(p.desc||"")).toLowerCase().includes(q)));const s=$("limsec");if(s){s.hidden=!L.length;$("limgrid").innerHTML=L.map(__card).join("")}}
   const nums=[];for(let k=1;k<=pages;k++)if(k<=2||k===pages||Math.abs(k-page)<=1)nums.push(k);else if(nums[nums.length-1]!=="…")nums.push("…");
   $("pager").innerHTML=`<button data-pg="${page-1}" ${page===1?"disabled":""}>‹ Prev</button>`+nums.map(k=>k==="…"?'<span style="color:var(--mute)">…</span>':`<button data-pg="${k}" class="${k===page?"on":""}">${k}</button>`).join("")+`<button data-pg="${page+1}" ${page===pages?"disabled":""}>Next ›</button>`;
 }
@@ -446,15 +447,15 @@ window.__openPack=id=>{const i=packs.findIndex(p=>pid(p)===id);if(i<0)return;cat
   document.querySelectorAll("#chips .chip").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c==="All"));document.querySelectorAll("#sortc .chip").forEach(x=>x.setAttribute("aria-pressed",x.dataset.s==="new"));
   const vis=packs.filter(p=>!p.soon);page=Math.floor(vis.findIndex(p=>pid(p)===id)/4)+1;draw();
   setTimeout(()=>{const c=document.getElementById("card-"+id);if(c){c.scrollIntoView({behavior:"smooth",block:"center"});c.classList.add("flash");setTimeout(()=>c.classList.remove("flash"),2200)}},120)};
-$("grid").addEventListener("click",e=>{const b=e.target.closest("[data-det],a.dl[data-id],[data-share]");if(!b)return;const id=b.dataset.id||b.dataset.share||pid(packs.find(x=>x.name===b.dataset.det)||{name:""});if(id)seen(id)});
+$("packs").addEventListener("click",e=>{const b=e.target.closest("[data-det],a.dl[data-id],[data-share]");if(!b)return;const id=b.dataset.id||b.dataset.share||pid(packs.find(x=>x.name===b.dataset.det)||{name:""});if(id)seen(id)});
 $("rrow").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)window.__openPack(b.dataset.go)});
 drawRecent();
-$("grid").addEventListener("click",e=>{const b=e.target.closest("[data-fav]");if(!b)return;const id=b.dataset.fav;
+$("packs").addEventListener("click",e=>{const b=e.target.closest("[data-fav]");if(!b)return;const id=b.dataset.fav;
   if(favs.has(id)){favs.delete(id);toast("Removed from favorites")}else{favs.add(id);toast("Added to favorites ♥")}saveFavs();draw()});
-$("grid").addEventListener("click",async e=>{const b=e.target.closest("[data-share]");if(!b)return;const url=SHARE_BASE+b.dataset.share;
+$("packs").addEventListener("click",async e=>{const b=e.target.closest("[data-share]");if(!b)return;const url=SHARE_BASE+b.dataset.share;
   try{if(navigator.share&&/iPhone|iPad|Android/i.test(navigator.userAgent)){await navigator.share({title:b.dataset.nm+" scenepack",url});return}}catch(err){if(err&&err.name==="AbortError")return}
   try{await navigator.clipboard.writeText(url);toast("Link copied ✓")}catch(err){toast(url)}});
-let tt;$("grid").addEventListener("click",e=>{const b=e.target.closest("[data-soon]");if(!b)return;const t=$("toast");t.textContent=b.dataset.soon+" pack link coming soon";t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2200)});
+let tt;$("packs").addEventListener("click",e=>{const b=e.target.closest("[data-soon]");if(!b)return;const t=$("toast");t.textContent=b.dataset.soon+" pack link coming soon";t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2200)});
 // ===== Requests (sent as an Instagram DM to @isologoless) =====
 const toast=m=>{const el=$("toast");el.textContent=m;el.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("on"),2600)};
 $("reqForm").addEventListener("submit",async e=>{
@@ -468,8 +469,8 @@ $("reqForm").addEventListener("submit",async e=>{
 // ===== Download counter (Abacus, free counting API) =====
 const ABA="https://abacus.jasoncameron.dev",NS="isologoless-scps",ckey=id=>("dl-"+id).slice(0,64);
 const getN=k=>fetch(ABA+"/get/"+NS+"/"+k,{cache:"no-store"}).then(r=>r.ok?r.json():{value:0}).then(j=>Math.max(0,j.value|0)).catch(()=>0);
-Promise.all(packs.filter(p=>okLink(p.link)).map(p=>getN(ckey(pid(p))).then(n=>[pid(p),n]))).then(a=>{a.forEach(([id,n])=>counts[id]=Math.max(n|0,counts[id]|0));draw()});
-$("grid").addEventListener("click",e=>{const a=e.target.closest("a.dl[data-id]");if(!a)return;const id=a.dataset.id;counts[id]=(counts[id]||0)+1;
+Promise.all(packs.filter(p=>okLink(p.link)||p.lock).map(p=>getN(ckey(pid(p))).then(n=>[pid(p),n]))).then(a=>{a.forEach(([id,n])=>counts[id]=Math.max(n|0,counts[id]|0));draw()});
+$("packs").addEventListener("click",e=>{const a=e.target.closest("a.dl[data-id]");if(!a)return;const id=a.dataset.id;counts[id]=(counts[id]||0)+1;
   fetch(ABA+"/hit/"+NS+"/"+ckey(id),{keepalive:true}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.value>0){counts[id]=Math.max(j.value,counts[id]|0);draw()}}).catch(()=>{});
   setTimeout(draw,50)});
 
@@ -693,12 +694,57 @@ const get=k=>fetch(A+"/get/"+N+"/"+k,{cache:"no-store"}).then(r=>r.ok?r.json():{
 const hit=k=>fetch(A+"/hit/"+N+"/"+k,{cache:"no-store"}).then(r=>r.ok?r.json():{value:0}).then(j=>Math.max(0,j.value|0)).catch(()=>0);
 let sv=0;try{sv=+localStorage.getItem("isoMaxViews")||0}catch(e){}const showV=n=>{if(n>sv){sv=n;try{localStorage.setItem("isoMaxViews",sv)}catch(e){}}if(el("stViews"))el("stViews").textContent=f(sv)};
 showV(sv);get("scp-views").then(showV);
-document.addEventListener("click",e=>{if(!e.target.closest("#grid [data-det],#grid a.dl[data-id],#grid [data-fav],#rrow [data-go]"))return;showV(sv+1);hit("scp-views").then(showV)},true);
+document.addEventListener("click",e=>{if(!e.target.closest("#packs [data-det],#packs a.dl[data-id],#packs [data-fav],#rrow [data-go]"))return;showV(sv+1);hit("scp-views").then(showV)},true);
 const SLOT=120000;let last=-1;
 const tick=async()=>{if(document.hidden)return;const b=Math.floor(Date.now()/SLOT);let cur;
   if(b!==last){last=b;cur=await hit("on-"+b)}else cur=await get("on-"+b);
   const prev=await get("on-"+(b-1));if(el("stOn"))el("stOn").textContent=f(Math.max(1,cur,Math.round(prev*.8)))};
 tick();setInterval(tick,45000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)tick()});}
+</script>
+<style>
+/* LIMITED_V2 */
+.limtag{position:absolute;top:10px;left:10px;z-index:2;padding:5px 9px;border-radius:999px;background:linear-gradient(90deg,#ffd23f,#ff8a1f);color:#1a0d00;font:900 10px/1 Inter,sans-serif;letter-spacing:1.2px;box-shadow:0 0 16px #ffb21f88}
+.lockf{display:flex;gap:6px;margin-top:auto}
+.lockf input{flex:1;min-width:0;height:46px;border-radius:14px;border:1.5px solid #ffb21f66;background:#07050d;color:#fff;font:800 16px/1 Inter,sans-serif;letter-spacing:2px;text-align:center;padding:0 6px}
+.lockf input::placeholder{letter-spacing:.5px;font-weight:700}
+.lockf input:focus{outline:0;border-color:#ffd23f;box-shadow:0 0 0 4px #ffd23f22}
+.lockf button{flex:none;height:46px;padding:0 14px;border:0;border-radius:14px;background:linear-gradient(90deg,#ffd23f,#ff8a1f);color:#1a0d00;font:900 14px/1 Inter,sans-serif;cursor:pointer}
+.lockf.bad input{border-color:#ff3b6b;animation:shk .35s}
+@keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.ttget{display:block;text-align:center;font-size:12px;font-weight:800;color:#ffd23f;text-decoration:none;margin:2px 0}
+.fol2{display:flex;align-items:center;gap:8px;margin-top:auto;font:800 13px/1 Inter,sans-serif;color:#fff}.fol2 b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#ffd23f;color:#1a0d00;font:900 12px/1 Inter,sans-serif}
+.folrow{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ttfollow{display:flex;align-items:center;justify-content:center;height:38px;border-radius:12px;color:#fff;font:800 12px/1 Inter,sans-serif;text-decoration:none;white-space:nowrap}
+.ttfollow.tt{background:#000;border:1.5px solid #ffffff33}.ttfollow.ig{background:linear-gradient(90deg,#ff8a1f,#e1306c 55%,#9b3dff)}
+.lockf .stp{display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;background:#ffd23f;color:#1a0d00;font:900 12px/1 Inter,sans-serif}
+.ttfollow.done{border-color:#3ddc84;color:#3ddc84}.ttfollow.done b{background:#3ddc84}
+.lockf{display:grid;grid-template-columns:22px minmax(0,1fr);align-items:center;margin-top:0}.lockf button{grid-column:1/-1;height:42px}
+.subh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:6px 0 14px;font:400 clamp(22px,5vw,30px)/1 Anton,sans-serif;letter-spacing:.5px}
+.subh small{font:700 11px/1 ui-monospace,Menlo,monospace;letter-spacing:1.5px;color:var(--mute);text-transform:uppercase}
+.subh.lim{color:#ffd23f}
+#limgrid{margin-bottom:34px}
+#limgrid .card{border-color:#ffd23f55;box-shadow:0 14px 40px #0007,0 0 30px #ffd23f1a}
+.lockmsg{font-size:12px;color:#ff8aa5;text-align:center;margin:-2px 0 0}
+</style>
+<script>
+// ===== Limited packs: unlock with code =====
+{const packs=window.__packs||[];const ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const tryCode=async(p,code)=>{try{const k0=await crypto.subtle.importKey("raw",new TextEncoder().encode(code),"PBKDF2",false,["deriveKey"]);
+  const k=await crypto.subtle.deriveKey({name:"PBKDF2",salt:ub(p.lock.s),iterations:150000,hash:"SHA-256"},k0,{name:"AES-GCM",length:256},false,["decrypt"]);
+  const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:ub(p.lock.i)},k,ub(p.lock.c));return new TextDecoder().decode(pt)}catch(e){return null}};
+const idOf=p=>p.name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+let saved={};try{saved=JSON.parse(localStorage.getItem("isoCodes")||"{}")}catch(e){}
+const redraw=()=>{const q=document.getElementById("q");q&&q.dispatchEvent(new Event("input"))};
+document.addEventListener("submit",async e=>{const f=e.target.closest(".lockf");if(!f)return;e.preventDefault();
+  const p=packs.find(x=>idOf(x)===f.dataset.lock);const code=f.querySelector("input").value.trim();if(!p||!code)return;
+  const b=f.querySelector("button");b.textContent="…";const link=await tryCode(p,code);
+  if(link){p.link=link;saved[f.dataset.lock]=code;try{localStorage.setItem("isoCodes",JSON.stringify(saved))}catch(e){}redraw()}
+  else{b.textContent="Unlock";f.classList.remove("bad");void f.offsetWidth;f.classList.add("bad");const inp=f.querySelector("input");inp.value="";inp.placeholder="Wrong"}});
+let fol={};try{fol=JSON.parse(localStorage.getItem("isoFollow")||"{}")}catch(e){}
+const markF=()=>{};
+document.addEventListener("click",e=>{const a=e.target.closest(".ttfollow[data-follow]");if(!a)return;fol[a.dataset.follow]=1;try{localStorage.setItem("isoFollow",JSON.stringify(fol))}catch(e){}setTimeout(markF,300)});
+new MutationObserver(markF).observe(document.getElementById("packs")||document.body,{childList:true,subtree:true});markF();
+(async()=>{let any=false;for(const p of packs){const c=p.lock&&!p.link&&saved[idOf(p)];if(c){const l=await tryCode(p,c);if(l){p.link=l;any=true}}}if(any)redraw()})();}
 </script>
 </body>
 </html>
