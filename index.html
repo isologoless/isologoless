@@ -81,7 +81,7 @@ h1{font:400 clamp(26px,6vw,40px)/1 Anton,Impact,sans-serif;margin:0;letter-spaci
 <header>
   <div class="wrap">
     <div class="top1"><img class="logo" src="logo-sm.jpg" alt="IsoLogoless logo"><h1>ISOLOGOLESS</h1></div>
-    <nav class="tabs"><a href="#packs" data-t="packs" class="on">Scenepacks</a><a href="#requests" data-t="requests">Requests</a></nav>
+    <nav class="tabs"><a href="#packs" data-t="packs" class="on">Scenepacks</a><a href="#locked" data-t="locked">🔒 Locked</a><a href="#requests" data-t="requests">Requests</a></nav>
   </div>
 </header>
 
@@ -175,7 +175,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding
   <h2 class="sh"><i>★</i> SCENEPACKS</h2>
   <div class="ptools"><p class="lead">Browse every pack. All free, all 4K, all straight to MEGA.</p><input id="q" type="search" placeholder="Search player or team…" aria-label="Search packs"><div class="row3"><div class="chips" id="chips" role="toolbar" aria-label="Filter"></div><div class="chips" id="sortc" role="toolbar" aria-label="Sort"><button class="chip" data-s="new" aria-pressed="true">Newest</button><button class="chip" data-s="top" aria-pressed="false">Most downloaded</button></div></div></div>
     <div class="recent" id="recent" hidden><h4>Recently viewed</h4><div class="rrow" id="rrow"></div></div>
-    <section id="limsec" hidden><h3 class="subh lim">🔒 LOCKED SCENEPACKS <small>Follow + code to unlock</small></h3><div class="grid" id="limgrid"></div><h3 class="subh">FREE SCENEPACKS <small>Open to everyone</small></h3></section><div class="grid" id="grid"></div>
+    <section id="limsec" hidden><h3 class="subh lim">🔒 LOCKED SCENEPACKS <small>One code unlocks them all</small></h3><form class="master" id="masterf"><div class="mtop"><b>🔑 THIS WEEK'S CODE</b><span>New code every Monday</span></div><div class="mstep"><i>1</i>Follow us</div><div class="folrow"><a class="ttfollow tt" href="https://www.tiktok.com/@isologoless_scps" target="_blank" rel="noopener">TikTok ↗</a><a class="ttfollow ig" href="https://www.instagram.com/isologoless" target="_blank" rel="noopener">Instagram ↗</a></div><div class="mstep"><i>2</i>Enter the code from our bio</div><div class="mrow"><input inputmode="numeric" autocomplete="off" maxlength="12" placeholder="Code in bio" aria-label="This week's code"><button type="submit">Unlock all</button></div><p class="mmsg" aria-live="polite"></p></form><div class="grid" id="limgrid"></div><h3 class="subh">FREE SCENEPACKS <small>Open to everyone</small></h3></section><a class="lockban" href="#locked"><b>🔒 LOCKED PACKS</b><span>Unlock them all with this week's code →</span></a><div class="grid" id="grid"></div>
   <p class="empty" id="empty" hidden>No packs match that.</p>
   <div class="pager" id="pager"></div>
 </main>
@@ -426,7 +426,7 @@ function draw(){
     <a class="det" href="#requests" style="display:grid;place-items:center;text-decoration:none">Request a player</a>
   </article>`:`
   <article class="card" id="card-${esc(pid(p))}">
-    ${p.img?`<div class="cover img" style="background:#000">${isNewP(p)&&okLink(p.link)?'<span class="newtag">NEW</span>':''}${okLink(p.link)||p.lock?'':`<span class="free" style="border-color:#ffb21f;color:#ffb21f">${p.wip?"IN PROGRESS":"SOON"}</span>`}${p.lock?`<span class="limtag">${okLink(p.link)?"🔓":"🔒"} LOCKED</span>`:""}<img src="${esc(p.img)}" alt="${esc(p.name)} cover" loading="lazy"><button class="fav${favs.has(pid(p))?" on":""}" type="button" data-fav="${esc(pid(p))}" aria-label="Favorite ${esc(p.name)}" aria-pressed="${favs.has(pid(p))}">${favs.has(pid(p))?"♥":"♡"}</button></div>`:`<div class="cover" style="background:linear-gradient(160deg,${p.c[0]},${p.c[1]})">
+    ${p.img?`<div class="cover img" style="background:#000">${isNewP(p)&&okLink(p.link)?'<span class="newtag">NEW</span>':''}${okLink(p.link)||p.lock?'':`<span class="free" style="border-color:#ffb21f;color:#ffb21f">${p.wip?"IN PROGRESS":"SOON"}</span>`}${p.lock?`<span class="limtag">${okLink(p.link)?"🔓 UNLOCKED":"🔒 LOCKED"}</span>`:""}<img src="${esc(p.img)}" alt="${esc(p.name)} cover" loading="lazy"><button class="fav${favs.has(pid(p))?" on":""}" type="button" data-fav="${esc(pid(p))}" aria-label="Favorite ${esc(p.name)}" aria-pressed="${favs.has(pid(p))}">${favs.has(pid(p))?"♥":"♡"}</button></div>`:`<div class="cover" style="background:linear-gradient(160deg,${p.c[0]},${p.c[1]})">
       <div class="big">${esc(p.big||p.name)}</div>
       <div class="by">IsoLogoless${p.sub?" · "+esc(p.sub):""}</div>
     </div>`}
@@ -435,10 +435,10 @@ function draw(){
     <div class="dls">${okLink(p.link)||p.lock?`↓ <b>${fmtN(counts[pid(p)]||0)}</b> downloads`:(p.wip?"Fixing the download":"Not out yet")}</div>
     ${okLink(p.link)
       ?`<a class="dl" href="${esc(p.link)}" target="_blank" rel="noopener" data-id="${esc(pid(p))}">↓ Download</a>`
-      :p.lock?`<div class="fol2"><b>1</b><span>Follow us</span></div><div class="folrow"><a class="ttfollow tt" href="https://www.tiktok.com/@isologoless_scps" target="_blank" rel="noopener" data-follow="${esc(pid(p))}">TikTok ↗</a><a class="ttfollow ig" href="https://www.instagram.com/isologoless" target="_blank" rel="noopener" data-follow="${esc(pid(p))}">Instagram ↗</a></div><form class="lockf" data-lock="${esc(pid(p))}"><b class="stp">2</b><input inputmode="numeric" autocomplete="off" maxlength="12" placeholder="Code in bio" aria-label="Unlock code for ${esc(p.name)}"><button type="submit">Unlock</button></form>`
+      :p.lock?`<a class="lockhint" href="#locked">🔒 Enter this week's code above ↑</a>`
       :`<button class="dl off" type="button" data-soon="${esc(p.name)}">${p.wip?"In progress":"Coming soon"}</button>`}
     <div class="row2" style="grid-template-columns:1fr"><button class="det" style="width:100%" type="button" data-det="${esc(p.name)}">Details</button></div>
-  </article>`;$("grid").innerHTML=shown.map(__card).join("");{const L=packs.filter(p=>p.lock&&(cat==="All"||p.cat===cat||(cat==="Fav"&&favs.has(pid(p))))&&(!q||(p.name+" "+p.cat+" "+(p.desc||"")).toLowerCase().includes(q)));const s=$("limsec");if(s){s.hidden=!L.length;$("limgrid").innerHTML=L.map(__card).join("")}}
+  </article>`;$("grid").innerHTML=shown.map(__card).join("");{const L=packs.filter(p=>p.lock);const s=$("limsec");if(s){s.hidden=!L.length;$("limgrid").innerHTML=L.map(__card).join("")}}
   const nums=[];for(let k=1;k<=pages;k++)if(k<=2||k===pages||Math.abs(k-page)<=1)nums.push(k);else if(nums[nums.length-1]!=="…")nums.push("…");
   $("pager").innerHTML=`<button data-pg="${page-1}" ${page===1?"disabled":""}>‹ Prev</button>`+nums.map(k=>k==="…"?'<span style="color:var(--mute)">…</span>':`<button data-pg="${k}" class="${k===page?"on":""}">${k}</button>`).join("")+`<button data-pg="${page+1}" ${page===pages?"disabled":""}>Next ›</button>`;
 }
@@ -479,7 +479,7 @@ $("packs").addEventListener("click",e=>{const a=e.target.closest("a.dl[data-id]"
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#reqForm input,#reqForm select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 <script>
 // ===== Tabs (slides) =====
-{const views=["packs","requests","vote"];
+{const views=["packs","locked","requests","vote"];
 const show=()=>{let v=(location.hash||"#packs").slice(1);if(v==="request")v="requests";const pk=v.startsWith("p-")?v.slice(2):null;if(!views.includes(v))v="packs";if(pk)setTimeout(()=>window.__openPack?.(pk),60);
   document.body.dataset.v=v;document.querySelectorAll(".tabs a").forEach(a=>a.classList.toggle("on",a.dataset.t===v));};
 addEventListener("hashchange",()=>{show();scrollTo(0,0)});show();}
@@ -746,5 +746,40 @@ document.addEventListener("click",e=>{const a=e.target.closest(".ttfollow[data-f
 new MutationObserver(markF).observe(document.getElementById("packs")||document.body,{childList:true,subtree:true});markF();
 (async()=>{let any=false;for(const p of packs){const c=p.lock&&!p.link&&saved[idOf(p)];if(c){const l=await tryCode(p,c);if(l){p.link=l;any=true}}}if(any)redraw()})();}
 </script>
+<style>/* WEEKLY_V1 */
+.master{margin:0 0 18px;padding:16px;border-radius:20px;border:1.5px solid #ffd23f66;background:linear-gradient(160deg,#2a1a00cc,#14091fcc);box-shadow:0 0 34px #ffd23f22;display:grid;gap:10px}
+.mtop{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.mtop b{font:400 22px/1 Anton,sans-serif;letter-spacing:.5px;color:#ffd23f}.mtop span{font:700 11px/1 ui-monospace,Menlo,monospace;letter-spacing:1.2px;color:#ffb21f;text-transform:uppercase}
+.mstep{display:flex;align-items:center;gap:8px;font:800 13px/1 Inter,sans-serif;color:#fff}.mstep i{font-style:normal;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#ffd23f;color:#1a0d00;font:900 12px/1 Inter,sans-serif}
+.mrow{display:flex;gap:8px}.mrow input{flex:1;min-width:0;height:50px;border-radius:14px;border:1.5px solid #ffb21f66;background:#07050d;color:#fff;font:800 18px/1 Inter,sans-serif;letter-spacing:3px;text-align:center}
+.mrow input::placeholder{letter-spacing:.5px;font-weight:700}.mrow input:focus{outline:0;border-color:#ffd23f;box-shadow:0 0 0 4px #ffd23f22}
+.mrow button{flex:none;height:50px;padding:0 18px;border:0;border-radius:14px;background:linear-gradient(90deg,#ffd23f,#ff8a1f);color:#1a0d00;font:900 15px/1 Inter,sans-serif;cursor:pointer}
+.master.bad input{border-color:#ff3b6b;animation:shk .35s}.mmsg{margin:0;font:700 12px/1.3 Inter,sans-serif;color:#ff8aa5;min-height:0}.mmsg:empty{display:none}
+.master.ok{border-color:#3ddc84aa;box-shadow:0 0 30px #3ddc8433}.master.ok .mmsg{color:#3ddc84}.master.ok .mstep,.master.ok .folrow,.master.ok .mrow{display:none}
+.lockhint{display:flex;align-items:center;justify-content:center;margin-top:auto;height:44px;border-radius:14px;border:1.5px dashed #ffd23f88;color:#ffd23f;font:800 13px/1 Inter,sans-serif;text-decoration:none;text-align:center;padding:0 8px}
+</style>
+<script>
+{const packs=window.__packs||[];const ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const kc={};const dec=async(p,code)=>{try{const sk=p.lock.s+"|"+code;if(!kc[sk]){const k0=await crypto.subtle.importKey("raw",new TextEncoder().encode(code),"PBKDF2",false,["deriveKey"]);
+ kc[sk]=crypto.subtle.deriveKey({name:"PBKDF2",salt:ub(p.lock.s),iterations:150000,hash:"SHA-256"},k0,{name:"AES-GCM",length:256},false,["decrypt"])}
+ const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:ub(p.lock.i)},await kc[sk],ub(p.lock.c));return new TextDecoder().decode(pt)}catch(e){return null}};
+const redraw=()=>{const q=document.getElementById("q");q&&q.dispatchEvent(new Event("input"))};
+const f=document.getElementById("masterf");
+const done=()=>{f.classList.add("ok");f.classList.remove("bad");f.querySelector(".mmsg").textContent="✓ All locked packs unlocked for this week"};
+const unlock=async code=>{const L=packs.filter(p=>p.lock);const r=await Promise.all(L.map(p=>dec(p,code)));let n=0;r.forEach((l,i)=>{if(l){L[i].link=l;n++}});if(n)redraw();return n};
+if(f){f.addEventListener("submit",async e=>{e.preventDefault();const inp=f.querySelector("input"),b=f.querySelector("button"),code=inp.value.trim();if(!code)return;
+ b.textContent="…";const n=await unlock(code);b.textContent="Unlock all";
+ if(n){try{localStorage.setItem("isoWeek",code)}catch(e){}done()}else{f.classList.remove("bad");void f.offsetWidth;f.classList.add("bad");inp.value="";f.querySelector(".mmsg").textContent="Wrong or old code. Check our bio for this week's code."}});
+ let c=null;try{c=localStorage.getItem("isoWeek")}catch(e){}
+ if(c)unlock(c).then(n=>{if(n)done();else try{localStorage.removeItem("isoWeek")}catch(e){}})}}
+</script>
+<style>/* LOCKED_TAB */
+body[data-v=locked] main#packs{display:block!important}
+body[data-v=locked] #packs>.sh,body[data-v=locked] #packs>.ptools,body[data-v=locked] #recent,body[data-v=locked] #grid,body[data-v=locked] #empty,body[data-v=locked] #pager,body[data-v=locked] .lockban{display:none!important}
+body:not([data-v=locked]) #limsec{display:none!important}
+#limsec>h3.subh:not(.lim){display:none}
+body[data-v=locked] #packs{padding-top:26px}body[data-v=locked] #limsec .subh.lim{font-size:clamp(28px,7vw,40px)}
+.lockban{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 16px;padding:14px 16px;border-radius:16px;border:1.5px solid #ffd23f66;background:linear-gradient(90deg,#2a1a00,#14091f);text-decoration:none;box-shadow:0 0 24px #ffd23f1a}
+.lockban b{font:400 20px/1 Anton,sans-serif;color:#ffd23f;letter-spacing:.5px}.lockban span{font:800 13px/1.2 Inter,sans-serif;color:#fff}
+</style>
 </body>
 </html>
