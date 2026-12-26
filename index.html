@@ -95,9 +95,14 @@ h1{font:400 clamp(26px,6vw,40px)/1 Anton,Impact,sans-serif;margin:0;letter-spaci
 .hero p{margin:8px 0 0;color:#d8cfe8;font-size:15px;max-width:40ch}
 </style>
 <section class="hero" data-view="packs">
+  <div class="aur" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="wrap">
-    <img src="logo.jpg" alt="IsoLogoless cover">
-    <div><h2>FREE LOGOLESS SCENEPACKS</h2><p>Clean clips for edits. Tap download and it opens straight in MEGA.</p><p class="use">Free to use · Tag <b>@isologoless</b> in your edit</p></div>
+    <div class="ring"><span class="r1"></span><span class="r2"></span><img src="logo.jpg" alt="IsoLogoless cover"></div>
+    <h2>FREE LOGOLESS <span>SCENEPACKS</span></h2>
+    <p>Clean NBA + NFL clips for your edits. Tap download and it opens straight in MEGA.</p>
+    <div class="cta"><a class="go" href="#packs" data-jump="packs">Browse packs ↓</a><a class="ghost" href="#requests">Request</a></div>
+    <div class="stats"><div><b id="stPacks">0</b><small>Packs</small></div><div><b id="stDl">0</b><small>Downloads</small></div><div><b>4K</b><small>Upscaled</small></div><div><b>$0</b><small>Always free</small></div></div>
+    <p class="use">Free to use · Tag <b>@isologoless</b> in your edit</p>
   </div>
 </section>
 
@@ -109,13 +114,7 @@ h1{font:400 clamp(26px,6vw,40px)/1 Anton,Impact,sans-serif;margin:0;letter-spaci
 .chip{flex:none;height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer;font-weight:600;font-size:14px}
 .chip[aria-pressed=true]{background:var(--hot);color:#fff;border-color:var(--hot)}
 </style>
-<div class="bar" data-view="packs">
-  <div class="wrap">
-    <input id="q" type="search" placeholder="Search player, team, style…" aria-label="Search packs">
-    <div class="chips" id="chips" role="toolbar" aria-label="Filter"></div>
-    <div class="chips" id="sortc" role="toolbar" aria-label="Sort"><button class="chip" data-s="new" aria-pressed="true">Newest</button><button class="chip" data-s="top" aria-pressed="false">Most downloaded</button></div>
-  </div>
-</div>
+
 
 <style>
 main{padding:26px 0 60px}
@@ -174,6 +173,8 @@ main{padding:26px 0 60px}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding:22px 0}
 </style>
 <main class="wrap" id="packs" data-view="packs">
+  <h2 class="sh"><i>★</i> SCENEPACKS</h2>
+  <div class="ptools"><p class="lead">Browse every pack. All free, all 4K, all straight to MEGA.</p><input id="q" type="search" placeholder="Search player or team…" aria-label="Search packs"><div class="row3"><div class="chips" id="chips" role="toolbar" aria-label="Filter"></div><div class="chips" id="sortc" role="toolbar" aria-label="Sort"><button class="chip" data-s="new" aria-pressed="true">Newest</button><button class="chip" data-s="top" aria-pressed="false">Most downloaded</button></div></div></div>
     <div class="recent" id="recent" hidden><h4>Recently viewed</h4><div class="rrow" id="rrow"></div></div>
     <div class="grid" id="grid"></div>
   <p class="empty" id="empty" hidden>No packs match that.</p>
@@ -312,6 +313,26 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding
 .socials a small{color:#ffffffcc;font-weight:600}
 .socials .lbl{width:100%;text-align:center;color:var(--mute);font-size:13px;text-transform:uppercase;letter-spacing:1.5px}
 </style>
+<section class="how" data-view="packs">
+  <div class="wrap">
+    <h2 class="sh"><i>★</i> HOW IT WORKS</h2>
+    <div class="steps">
+      <div><em>01</em><h3>Pick a pack</h3><p>Search a player or filter by NBA or NFL. Tap ♥ to save packs for later.</p></div>
+      <div><em>02</em><h3>Tap download</h3><p>It opens straight in MEGA. No sign up, no paywall, no catch.</p></div>
+      <div><em>03</em><h3>Make your edit</h3><p>Use the clips however you want. Tag <b>@isologoless</b> so we can see it.</p></div>
+    </div>
+  </div>
+</section>
+<section class="faq" data-view="packs">
+  <div class="wrap">
+    <h2 class="sh"><i>★</i> FAQ</h2>
+    <details><summary>Is it really free?</summary><p>Yes. Every pack on IsoLogoless is free, and it always will be.</p></details>
+    <details><summary>How do I download a pack?</summary><p>Tap the orange Download button. It opens the pack in MEGA, then tap download there. On iPhone, the MEGA app works best.</p></details>
+    <details><summary>Do I have to credit you?</summary><p>You don't have to, but tagging @isologoless in your edit helps a lot and we might repost it.</p></details>
+    <details><summary>Can I request a player?</summary><p>Yes. Go to the Requests tab and send us the player. Most-wanted players get packed first.</p></details>
+    <details><summary>How often are new packs added?</summary><p>New packs drop all the time. Vote in the Vote tab to pick the next one.</p></details>
+  </div>
+</section>
 <div class="socials">
   <span class="lbl">Follow for daily drops</span>
   <a class="ig" href="https://www.instagram.com/isologoless" target="_blank" rel="noopener">Instagram <small>@isologoless</small></a>
@@ -365,7 +386,8 @@ const fmtN=n=>n>=1000?(n/1000).toFixed(n>=10000?0:1)+"k":String(n);
 
 
 const cats=["All",...new Set(packs.filter(p=>!p.soon).map(p=>p.cat)),"Fav"];
-$("chips").innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c===cat}" data-c="${esc(c)}">${c==="Fav"?"♥ Favorites":esc(c)}</button>`).join("");
+const ccount=c=>c==="All"?packs.length:packs.filter(p=>p.cat===c).length;
+$("chips").innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c===cat}" data-c="${esc(c)}">${c==="Fav"?"♥ Favorites":esc(c)+` <em>${ccount(c)}</em>`}</button>`).join("");
 $("chips").addEventListener("click",e=>{const b=e.target.closest(".chip[data-c]");if(!b)return;cat=b.dataset.c;page=1;document.querySelectorAll("#chips .chip").forEach(x=>x.setAttribute("aria-pressed",x===b));draw()});
 $("sortc").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;sort=b.dataset.s;page=1;document.querySelectorAll("#sortc .chip").forEach(x=>x.setAttribute("aria-pressed",x===b));draw()});
 $("q").addEventListener("input",()=>{page=1;draw()});
@@ -375,11 +397,12 @@ $("dClose").addEventListener("click",()=>$("detDlg").hidden=true);
 $("detDlg").addEventListener("click",e=>{if(e.target.id==="detDlg")$("detDlg").hidden=true});
 
 function draw(){
+  {const sp=document.getElementById("stPacks"),sd=document.getElementById("stDl");if(sp)sp.textContent=packs.filter(p=>okLink(p.link)).length;if(sd)sd.textContent=fmtN(Object.values(counts).reduce((a,b)=>a+(b|0),0));}
   const q=$("q").value.trim().toLowerCase();
   const list=packs.filter(p=>p.soon?(cat==="All"&&!q):(cat==="All"||p.cat===cat||(cat==="Fav"&&favs.has(pid(p))))&&(!q||(p.name+" "+p.cat+" "+p.desc).toLowerCase().includes(q)));
   if(sort==="new")list.sort((a,b)=>(b.added||"").localeCompare(a.added||""));if(sort==="top")list.sort((a,b)=>(counts[pid(b)]||0)-(counts[pid(a)]||0));
   $("empty").hidden=list.length>0;$("empty").textContent=cat==="Fav"?"No favorites yet. Tap the ♥ on a pack to save it here.":"No packs match that.";
-  const per=4,pages=Math.max(1,Math.ceil(list.length/per));if(page>pages)page=pages;
+  const per=innerWidth>=900?9:6,pages=Math.max(1,Math.ceil(list.length/per));if(page>pages)page=pages;
   const shown=list.slice((page-1)*per,page*per);
   $("grid").innerHTML=shown.map(p=>p.soon?`
   <article class="card soon">
@@ -510,6 +533,129 @@ if(Date.now()<END){
       for(const f of F){f.y+=f.s;f.w+=0.02;f.x+=Math.sin(f.w)*0.0005;if(f.y>1.02){f.y=-0.02;f.x=Math.random()}x.beginPath();x.arc(f.x*W,f.y*H,f.r*r,0,6.283);x.fill()}
       requestAnimationFrame(step)};step();}
 }}
+</script>
+<style>
+/* ===== v2 look ===== */
+:root{--bg:#07050d;--card:#110c1c;--line:#2a1f3d;--glass:#140e22cc}
+body{background:radial-gradient(120% 60% at 0% 0%,#2a0f4d55,transparent 55%),radial-gradient(100% 60% at 100% 30%,#ff5a1f22,transparent 60%),var(--bg);background-attachment:fixed}
+header{background:#07050dcc;backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid #ffffff12}
+.top1{padding:10px 0 8px}
+.logo{width:40px;height:40px}
+h1{font-size:clamp(24px,5vw,32px)}
+.tabs{padding-bottom:10px}
+.tabs a{height:38px;border-color:#ffffff1a;background:#ffffff08;transition:all .2s}
+.tabs a:hover{border-color:#ff5a1f88}
+.tabs a.on{border-color:transparent;background:linear-gradient(90deg,#ff5a1f,#c2410c);color:#fff;box-shadow:0 6px 22px #ff5a1f55}
+@media(min-width:760px){header .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.top1{flex:1}.tabs{padding:0;flex:none}.tabs a{min-width:120px}header .xlights{flex-basis:100%;margin:0 -18px}}
+
+/* hero */
+.hero{border-bottom:0;text-align:center;padding:30px 0 20px}
+.hero::before{opacity:.18;filter:blur(18px) saturate(1.3)}
+.hero::after{background:radial-gradient(60% 70% at 50% 35%,transparent,var(--bg) 92%)}
+.hero .wrap{display:grid;justify-items:center;gap:14px;padding:16px 18px 10px}
+.aur{position:absolute;inset:0;overflow:hidden;z-index:0;pointer-events:none}
+.aur i{position:absolute;width:55vmax;height:55vmax;border-radius:50%;filter:blur(70px);opacity:.35;animation:drift 18s ease-in-out infinite alternate}
+.aur i:nth-child(1){background:#ff5a1f;left:-20vmax;top:-25vmax}
+.aur i:nth-child(2){background:#9b3dff;right:-22vmax;top:-10vmax;animation-delay:-6s}
+.aur i:nth-child(3){background:#ff2d75;left:30%;bottom:-40vmax;opacity:.22;animation-delay:-12s}
+@keyframes drift{to{transform:translate(8vmax,6vmax) scale(1.15)}}
+.ring{position:relative;width:clamp(190px,52vw,300px);aspect-ratio:1;display:grid;place-items:center;margin-bottom:6px}
+.ring img{position:relative;z-index:2;width:84%;height:84%;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px #07050d,0 0 60px #ff5a1f77,0 0 120px #9b3dff55;animation:bob 5s ease-in-out infinite}
+.ring span{position:absolute;inset:0;border-radius:50%}
+.ring .r1{background:conic-gradient(from 0deg,#ff5a1f,#ff2d75,#9b3dff,#4aa8ff,#ff5a1f);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));animation:spin 6s linear infinite;filter:drop-shadow(0 0 10px #ff5a1f)}
+.ring .r2{inset:-14px;border:1px solid #ffffff1c;box-shadow:inset 0 0 40px #9b3dff22}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.hero h2{color:#fff;background:none;-webkit-text-fill-color:#fff;font-size:clamp(38px,10vw,84px);line-height:.92;letter-spacing:.5px;text-shadow:0 6px 30px #0008}
+.hero h2 span{display:block;background:linear-gradient(90deg,#ff8a1f,#ff5a1f 35%,#ff2d75 65%,#b04dff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{margin:0;max-width:46ch;font-size:clamp(15px,2.6vw,18px);color:#d8cfe8}
+.hero .xtag{margin:0}
+.cta{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.cta a{height:52px;padding:0 26px;border-radius:999px;display:grid;place-items:center;text-decoration:none;font-weight:800;font-size:16px;transition:transform .15s,box-shadow .15s}
+.cta .go{color:#fff;background:repeating-linear-gradient(135deg,#ff5a1f 0 14px,#e6450c 14px 28px);box-shadow:0 10px 30px #ff5a1f66}
+.cta .ghost{color:#fff;border:1.5px solid #ffffff2a;background:#ffffff0a;backdrop-filter:blur(6px)}
+.cta a:hover{transform:translateY(-2px)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:min(560px,100%);margin-top:10px}
+.stats div{display:grid;padding:12px 6px;border-radius:16px;background:var(--glass);border:1px solid #ffffff14;backdrop-filter:blur(8px)}
+.stats b{font:400 clamp(22px,5vw,32px)/1 Anton,sans-serif;background:linear-gradient(180deg,#fff,#ffcfb8);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.stats small{color:var(--mute);font-size:10px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;margin-top:4px}
+.hero .use{margin-top:4px;font-size:13px}
+
+/* packs header + filters */
+.sh{display:flex;align-items:center;gap:10px;margin:0 0 6px;font:400 clamp(32px,7vw,52px)/1 Anton,sans-serif;letter-spacing:.5px}
+.sh i{font-style:normal;color:#ffd23f;font-size:.6em;filter:drop-shadow(0 0 10px #ffd23f88)}
+.sh::after{content:"";flex:1;height:2px;margin-left:8px;background:linear-gradient(90deg,#ff5a1f88,transparent)}
+.ptools{display:grid;gap:12px;margin:14px 0 22px;padding:14px;border-radius:20px;background:var(--glass);border:1px solid #ffffff12;backdrop-filter:blur(10px)}
+#packs,.how,.faq{scroll-margin-top:var(--hh,110px)}
+.ptools .lead{margin:0;color:var(--mute);font-size:14px}
+#q{height:50px;border-radius:14px;border:1px solid #ffffff1a;background:#07050d;font-size:16px;padding:0 16px 0 44px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%238f9bbd' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='M17 17l-4.5-4.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:16px center}
+#q:focus{border-color:#ff5a1f;outline:0;box-shadow:0 0 0 4px #ff5a1f22}
+.ptools .row3{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.chip{height:38px;border-color:#ffffff1a;background:#ffffff08;color:#d8cfe8;font-weight:800;font-size:13px;letter-spacing:.6px;text-transform:uppercase;transition:all .15s}
+.chip em{font-style:normal;font:700 11px/1 ui-monospace,Menlo,monospace;opacity:.7;margin-left:4px}
+.chip:hover{border-color:#ff5a1f88;color:#fff}
+.chip[aria-pressed=true]{background:linear-gradient(90deg,#ff5a1f,#b04dff);border-color:transparent;color:#fff;box-shadow:0 6px 18px #ff5a1f44}
+#sortc{margin-left:0}
+main{padding:34px 0 30px}
+
+/* cards */
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(min-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}}
+.card{position:relative;padding:9px;gap:9px;border-radius:22px;border:1px solid #ffffff14;background:linear-gradient(180deg,#1a1229,#0e0a17);box-shadow:0 14px 40px #0007;transition:transform .25s,box-shadow .25s,border-color .25s;isolation:isolate}
+.card::before{content:"";position:absolute;inset:-1px;z-index:-1;border-radius:inherit;padding:1px;background:linear-gradient(140deg,#ff5a1f,#ff2d75 40%,#9b3dff);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .25s}
+.card:hover{transform:translateY(-6px);border-color:transparent;box-shadow:0 22px 60px #ff5a1f33,0 0 0 1px #ff5a1f22}
+.card:hover::before{opacity:1}
+.cover{border-radius:16px}
+.cover.img img{transition:transform .5s ease}
+.card:hover .cover.img img{transform:scale(1.06)}
+.cover.img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,#0009);pointer-events:none}
+.card h3{font-size:clamp(15px,3.6vw,22px);margin:4px 6px 0;height:auto;min-height:2.3em}
+.pills{margin:0 6px}
+.pills span{border-color:#ffffff1f;background:#ffffff08;color:#d8cfe8}
+.dls{margin:0 6px}
+.dl{height:46px;font-size:15px;border-radius:14px}
+.det{height:38px;border-radius:12px;border-color:#ffffff1a}
+.newtag{top:10px;right:10px;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 22px #ff5a1fcc}}
+.fav{right:10px;bottom:10px}
+.pager button{border-radius:14px;border-color:#ffffff1a;background:#ffffff08}
+
+/* how it works */
+.how,.faq{padding:30px 0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:16px}
+.steps div{position:relative;overflow:hidden;padding:22px 20px;border-radius:20px;background:var(--glass);border:1px solid #ffffff12}
+.steps div::after{content:"";position:absolute;right:-40px;top:-40px;width:120px;height:120px;border-radius:50%;background:#ff5a1f22;filter:blur(20px)}
+.steps em{font:400 46px/1 Anton,sans-serif;font-style:normal;background:linear-gradient(90deg,#ff8a1f,#b04dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.steps h3{margin:8px 0 6px;font:400 24px/1 Anton,sans-serif;letter-spacing:.4px;text-transform:uppercase}
+.steps p{margin:0;color:var(--mute);font-size:15px}.steps b{color:var(--acc)}
+
+/* faq */
+.faq details{margin-top:10px;border-radius:16px;background:var(--glass);border:1px solid #ffffff12;transition:border-color .2s}
+.faq details[open]{border-color:#ff5a1f66}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 20px;font-weight:800;font-size:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:400 26px/1 Anton,sans-serif;color:var(--acc);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0;padding:0 20px 18px;color:var(--mute)}
+
+/* socials + footer */
+.socials{padding:34px 16px 10px}
+.socials a{height:58px;padding:0 26px;font-size:16px;transition:transform .15s}
+.socials a:hover{transform:translateY(-3px)}
+footer{text-align:center;margin-top:20px;border-top:1px solid #ffffff12}
+
+/* other tabs */
+.req,.vote{background:transparent}
+.top,.vopt{background:var(--glass);border-color:#ffffff14;backdrop-filter:blur(8px)}
+.vopt{border-radius:18px}
+.req input,.req select{border-radius:12px;border-color:#ffffff1a;background:#07050d}
+.req .send{border-radius:12px;background:repeating-linear-gradient(135deg,#ff5a1f 0 14px,#e6450c 14px 28px);color:#fff;box-shadow:0 10px 30px #ff5a1f55}
+@media(max-width:520px){.stats{grid-template-columns:repeat(2,1fr)}.ptools{padding:10px;border-radius:16px;gap:10px}.ptools .lead{display:none}.cta a{flex:1;padding:0 14px;white-space:nowrap;font-size:15px}.chip{height:34px;padding:0 11px;font-size:12px}.ptools .row3{gap:8px}#chips,#sortc{width:100%}.card h3{min-height:0}}
+</style>
+<script>
+{const set=()=>{const h=document.querySelector("header");if(h)document.documentElement.style.setProperty("--hh",(h.offsetHeight+8)+"px")};addEventListener("load",set);addEventListener("resize",set);setTimeout(set,300);
+document.addEventListener("click",e=>{const a=e.target.closest("[data-jump]");if(!a)return;e.preventDefault();document.getElementById("packs")?.scrollIntoView({behavior:"smooth"})});
+addEventListener("keydown",e=>{if(e.key==="/"&&!/input|textarea|select/i.test(document.activeElement.tagName)){e.preventDefault();document.getElementById("q")?.focus()}});}
 </script>
 </body>
 </html>
