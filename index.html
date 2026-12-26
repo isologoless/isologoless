@@ -175,7 +175,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding
   <h2 class="sh"><i>★</i> SCENEPACKS</h2>
   <div class="ptools"><p class="lead">Browse every pack. All free, all 4K, all straight to MEGA.</p><input id="q" type="search" placeholder="Search player or team…" aria-label="Search packs"><div class="row3"><div class="chips" id="chips" role="toolbar" aria-label="Filter"></div><div class="chips" id="sortc" role="toolbar" aria-label="Sort"><button class="chip" data-s="new" aria-pressed="true">Newest</button><button class="chip" data-s="top" aria-pressed="false">Most downloaded</button></div></div></div>
     <div class="recent" id="recent" hidden><h4>Recently viewed</h4><div class="rrow" id="rrow"></div></div>
-    <section id="limsec" hidden><h3 class="subh lim">🔒 LIMITED SCENEPACKS <small>Follow + code to unlock</small></h3><div class="grid" id="limgrid"></div><h3 class="subh">FREE SCENEPACKS <small>Open to everyone</small></h3></section><div class="grid" id="grid"></div>
+    <section id="limsec" hidden><h3 class="subh lim">🔒 LOCKED SCENEPACKS <small>Follow + code to unlock</small></h3><div class="grid" id="limgrid"></div><h3 class="subh">FREE SCENEPACKS <small>Open to everyone</small></h3></section><div class="grid" id="grid"></div>
   <p class="empty" id="empty" hidden>No packs match that.</p>
   <div class="pager" id="pager"></div>
 </main>
@@ -426,7 +426,7 @@ function draw(){
     <a class="det" href="#requests" style="display:grid;place-items:center;text-decoration:none">Request a player</a>
   </article>`:`
   <article class="card" id="card-${esc(pid(p))}">
-    ${p.img?`<div class="cover img" style="background:#000">${isNewP(p)&&okLink(p.link)?'<span class="newtag">NEW</span>':''}${okLink(p.link)||p.lock?'':`<span class="free" style="border-color:#ffb21f;color:#ffb21f">${p.wip?"IN PROGRESS":"SOON"}</span>`}${p.lock?`<span class="limtag">${okLink(p.link)?"🔓":"🔒"} LIMITED</span>`:""}<img src="${esc(p.img)}" alt="${esc(p.name)} cover" loading="lazy"><button class="fav${favs.has(pid(p))?" on":""}" type="button" data-fav="${esc(pid(p))}" aria-label="Favorite ${esc(p.name)}" aria-pressed="${favs.has(pid(p))}">${favs.has(pid(p))?"♥":"♡"}</button></div>`:`<div class="cover" style="background:linear-gradient(160deg,${p.c[0]},${p.c[1]})">
+    ${p.img?`<div class="cover img" style="background:#000">${isNewP(p)&&okLink(p.link)?'<span class="newtag">NEW</span>':''}${okLink(p.link)||p.lock?'':`<span class="free" style="border-color:#ffb21f;color:#ffb21f">${p.wip?"IN PROGRESS":"SOON"}</span>`}${p.lock?`<span class="limtag">${okLink(p.link)?"🔓":"🔒"} LOCKED</span>`:""}<img src="${esc(p.img)}" alt="${esc(p.name)} cover" loading="lazy"><button class="fav${favs.has(pid(p))?" on":""}" type="button" data-fav="${esc(pid(p))}" aria-label="Favorite ${esc(p.name)}" aria-pressed="${favs.has(pid(p))}">${favs.has(pid(p))?"♥":"♡"}</button></div>`:`<div class="cover" style="background:linear-gradient(160deg,${p.c[0]},${p.c[1]})">
       <div class="big">${esc(p.big||p.name)}</div>
       <div class="by">IsoLogoless${p.sub?" · "+esc(p.sub):""}</div>
     </div>`}
