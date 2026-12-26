@@ -371,7 +371,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const okLink=u=>/^https:\/\/mega\.(nz|io)\//i.test(u||"");
 packs.splice(0,packs.length,...packs.filter(p=>p.wip||/^https:\/\/mega\.(nz|io)\//i.test(p.link||"")));
-let cat="All",page=1,counts={},sort="new";
+let cat="All",page=1,counts={},sort="new";try{counts=JSON.parse(localStorage.getItem("isoMaxDl")||"{}")||{}}catch(e){counts={}}
 const isNewP=p=>!!p.added&&Date.now()-new Date(p.added+"T00:00:00-05:00").getTime()<3*864e5;
 let favs=new Set();try{favs=new Set(JSON.parse(localStorage.getItem("isoFavs")||"[]"))}catch(e){}
 const saveFavs=()=>{try{localStorage.setItem("isoFavs",JSON.stringify([...favs]))}catch(e){}};
@@ -397,6 +397,7 @@ $("dClose").addEventListener("click",()=>$("detDlg").hidden=true);
 $("detDlg").addEventListener("click",e=>{if(e.target.id==="detDlg")$("detDlg").hidden=true});
 
 function draw(){
+  try{localStorage.setItem("isoMaxDl",JSON.stringify(counts))}catch(e){}
   {const sp=document.getElementById("stPacks"),sd=document.getElementById("stDl");if(sp)sp.textContent=packs.filter(p=>okLink(p.link)).length;if(sd)sd.textContent=fmtN(Object.values(counts).reduce((a,b)=>a+(b|0),0));}
   const q=$("q").value.trim().toLowerCase();
   const list=packs.filter(p=>p.soon?(cat==="All"&&!q):(cat==="All"||p.cat===cat||(cat==="Fav"&&favs.has(pid(p))))&&(!q||(p.name+" "+p.cat+" "+p.desc).toLowerCase().includes(q)));
@@ -455,9 +456,9 @@ $("reqForm").addEventListener("submit",async e=>{
 // ===== Download counter (Abacus, free counting API) =====
 const ABA="https://abacus.jasoncameron.dev",NS="isologoless-scps",ckey=id=>("dl-"+id).slice(0,64);
 const getN=k=>fetch(ABA+"/get/"+NS+"/"+k,{cache:"no-store"}).then(r=>r.ok?r.json():{value:0}).then(j=>Math.max(0,j.value|0)).catch(()=>0);
-Promise.all(packs.filter(p=>okLink(p.link)).map(p=>getN(ckey(pid(p))).then(n=>[pid(p),n]))).then(a=>{a.forEach(([id,n])=>counts[id]=n);draw()});
+Promise.all(packs.filter(p=>okLink(p.link)).map(p=>getN(ckey(pid(p))).then(n=>[pid(p),n]))).then(a=>{a.forEach(([id,n])=>counts[id]=Math.max(n|0,counts[id]|0));draw()});
 $("grid").addEventListener("click",e=>{const a=e.target.closest("a.dl[data-id]");if(!a)return;const id=a.dataset.id;counts[id]=(counts[id]||0)+1;
-  fetch(ABA+"/hit/"+NS+"/"+ckey(id),{keepalive:true}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.value>0){counts[id]=j.value;draw()}}).catch(()=>{});
+  fetch(ABA+"/hit/"+NS+"/"+ckey(id),{keepalive:true}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.value>0){counts[id]=Math.max(j.value,counts[id]|0);draw()}}).catch(()=>{});
   setTimeout(draw,50)});
 
 }
@@ -490,7 +491,7 @@ addEventListener("hashchange",()=>{show();scrollTo(0,0)});show();}
   el("vList").addEventListener("click",e=>{const b=e.target.closest(".vopt");if(!b||mine!==null||(POLL.ends&&Date.now()>=new Date(POLL.ends).getTime())||(POLL.starts&&Date.now()<new Date(POLL.starts).getTime()))return;const i=+b.dataset.i;
     mine=i;try{localStorage.setItem(key,String(i))}catch(e){}votes[i]=(votes[i]||0)+1;send(i);render()});
   const VA="https://abacus.jasoncameron.dev",VNS="isologoless-scps",vk=i=>POLL.id+"-o"+i;
-  const load=async()=>{const n=POLL.options.length;if(!n){render();return}
+  const load=async()=>{if(!document.querySelector('a[data-t="vote"]'))return;const n=POLL.options.length;if(!n){render();return}
     const vals=await Promise.all(POLL.options.map((_,i)=>fetch(VA+"/get/"+VNS+"/"+vk(i),{cache:"no-store"}).then(r=>r.ok?r.json():{value:0}).then(j=>Math.max(0,j.value|0)).catch(()=>votes[i]||0)));
     const v={};vals.forEach((x,i)=>v[i]=x);if(mine!==null&&(v[mine]||0)<1)v[mine]=1;votes=v;render()};
   const send=i=>{fetch(VA+"/hit/"+VNS+"/"+vk(i),{keepalive:true}).catch(()=>{})};
@@ -678,8 +679,8 @@ body{background-attachment:scroll!important}
 const f=n=>n>=1000?(n/1000).toFixed(n>=10000?0:1)+"k":String(n);
 const get=k=>fetch(A+"/get/"+N+"/"+k,{cache:"no-store"}).then(r=>r.ok?r.json():{value:0}).then(j=>Math.max(0,j.value|0)).catch(()=>0);
 const hit=k=>fetch(A+"/hit/"+N+"/"+k,{cache:"no-store"}).then(r=>r.ok?r.json():{value:0}).then(j=>Math.max(0,j.value|0)).catch(()=>0);
-let sv=0;const showV=n=>{if(n>sv)sv=n;if(el("stViews"))el("stViews").textContent=f(sv)};
-get("scp-views").then(showV);
+let sv=0;try{sv=+localStorage.getItem("isoMaxViews")||0}catch(e){}const showV=n=>{if(n>sv){sv=n;try{localStorage.setItem("isoMaxViews",sv)}catch(e){}}if(el("stViews"))el("stViews").textContent=f(sv)};
+showV(sv);get("scp-views").then(showV);
 document.addEventListener("click",e=>{if(!e.target.closest("#grid [data-det],#grid a.dl[data-id],#grid [data-fav],#rrow [data-go]"))return;showV(sv+1);hit("scp-views").then(showV)},true);
 const SLOT=120000;let last=-1;
 const tick=async()=>{if(document.hidden)return;const b=Math.floor(Date.now()/SLOT);let cur;
