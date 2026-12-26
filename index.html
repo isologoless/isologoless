@@ -100,7 +100,7 @@ h1{font:400 clamp(26px,6vw,40px)/1 Anton,Impact,sans-serif;margin:0;letter-spaci
     <div class="ring"><span class="r1"></span><span class="r2"></span><img src="logo.jpg" alt="IsoLogoless cover"></div>
     <h2>FREE LOGOLESS <span>SCENEPACKS</span></h2>
     <p>Clean NBA + NFL clips for your edits. Tap download and it opens straight in MEGA.</p>
-    <div class="stats"><div><b id="stPacks">0</b><small>Packs</small></div><div><b id="stDl">0</b><small>Downloads</small></div><div><b>4K</b><small>Upscaled</small></div><div><b>$0</b><small>Always free</small></div></div>
+    <div class="stats"><div><b id="stPacks">0</b><small>Packs</small></div><div><b id="stDl">0</b><small>Downloads</small></div><div class="on"><b id="stOn">1</b><small><i></i>Online now</small></div><div><b id="stViews">0</b><small>Site views</small></div><div><b>4K</b><small>Upscaled</small></div><div><b>$0</b><small>Always free</small></div></div>
     <p class="use">Free to use · Tag <b>@isologoless</b> in your edit</p>
   </div>
 </section>
@@ -665,5 +665,25 @@ body{background-attachment:scroll!important}
 @keyframes slidein{from{opacity:0}to{opacity:1}}
 [data-view]{animation-duration:.2s}
 </style>
+<style>
+.stats{grid-template-columns:repeat(3,1fr)!important;width:min(620px,100%)}
+.stats .on small{display:flex;align-items:center;justify-content:center;gap:5px}
+.stats .on small i{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 8px #3ddc84;animation:onp 1.6s ease-in-out infinite}
+@keyframes onp{50%{opacity:.35}}
+</style>
+<script>
+// ===== Online now + site views =====
+{const A="https://abacus.jasoncameron.dev",N="isologoless-scps",el=i=>document.getElementById(i);
+const f=n=>n>=1000?(n/1000).toFixed(n>=10000?0:1)+"k":String(n);
+const get=k=>fetch(A+"/get/"+N+"/"+k,{cache:"no-store"}).then(r=>r.ok?r.json():{value:0}).then(j=>Math.max(0,j.value|0)).catch(()=>0);
+const hit=k=>fetch(A+"/hit/"+N+"/"+k,{cache:"no-store"}).then(r=>r.ok?r.json():{value:0}).then(j=>Math.max(0,j.value|0)).catch(()=>0);
+let firstView=false;try{firstView=!sessionStorage.getItem("isoSeen");sessionStorage.setItem("isoSeen","1")}catch(e){}
+(firstView?hit("site-views"):get("site-views")).then(n=>{if(n&&el("stViews"))el("stViews").textContent=f(n)});
+const SLOT=120000;let last=-1;
+const tick=async()=>{if(document.hidden)return;const b=Math.floor(Date.now()/SLOT);let cur;
+  if(b!==last){last=b;cur=await hit("on-"+b)}else cur=await get("on-"+b);
+  const prev=await get("on-"+(b-1));if(el("stOn"))el("stOn").textContent=f(Math.max(1,cur,Math.round(prev*.8)))};
+tick();setInterval(tick,45000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)tick()});}
+</script>
 </body>
 </html>
