@@ -654,8 +654,17 @@ footer{text-align:center;margin-top:20px;border-top:1px solid #ffffff12}
 </style>
 <script>
 {const set=()=>{const h=document.querySelector("header");if(h)document.documentElement.style.setProperty("--hh",(h.offsetHeight+8)+"px")};addEventListener("load",set);addEventListener("resize",set);setTimeout(set,300);
-document.addEventListener("click",e=>{const a=e.target.closest("[data-jump]");if(!a)return;e.preventDefault();document.getElementById("packs")?.scrollIntoView({behavior:"smooth"})});
+document.addEventListener("click",e=>{const a=e.target.closest("[data-jump]");if(!a)return;e.preventDefault();document.getElementById("packs")?.scrollIntoView({behavior:innerWidth>=760?"smooth":"auto"})});
 addEventListener("keydown",e=>{if(e.key==="/"&&!/input|textarea|select/i.test(document.activeElement.tagName)){e.preventDefault();document.getElementById("q")?.focus()}});}
 </script>
+<style>
+/* perf fix: smoother scrolling on phones */
+body{background-attachment:scroll!important}
+.stats div,.steps div,.ptools,.faq details,.top,.vopt,.cta .ghost{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:#120c1ef2}
+.aur i{filter:blur(50px);will-change:transform}
+@media(max-width:760px){.aur i{animation:none;filter:blur(40px)}.card:hover{transform:none}.card:hover .cover.img img{transform:none}}
+@keyframes slidein{from{opacity:0}to{opacity:1}}
+[data-view]{animation-duration:.2s}
+</style>
 </body>
 </html>
